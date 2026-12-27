@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import NotFound, ProviderError
 from app.core.logging import get_logger
-from app.db.models import Conversation, Document, Entity, EntityMention, Message, User
+from app.db.models import Conversation, Document, Entity, EntityMention, Message, Topic, User
 from app.db.session import session_scope
 from app.discovery import engine as discovery
 from app.ingestion.pipeline import lock_user
@@ -30,7 +30,7 @@ from app.retrieval.engine import Filters, Hit
 from app.retrieval.understanding import ParsedQuery, parse, resolve_follow_up
 from app.services.memories import link_entities
 from app.services.search import log_event
-from memoryos_ml.chunking import split_sentences
+from memoryos_ml.chunking import in_context, split_sentences
 from memoryos_ml.faithfulness import SentenceCheck, check_answer, strip_markers
 from memoryos_ml.memories import conversational_memories
 from memoryos_ml.models import get_models
@@ -40,6 +40,7 @@ from .prompts import INSUFFICIENT, SYSTEM, build
 log = get_logger(__name__)
 
 ABSTAIN_BELOW = 0.10  # best source relevance; see docs/EVALUATION.md
+WEAK_BELOW = 0.50
 SOURCE_FLOOR = 0.02
 MAX_SOURCES = 8
 
@@ -97,7 +98,11 @@ def ask(
             draft = Draft(_acknowledge(remembered), [], "extractive", computed=True)
         else:
             yield {"type": "status", "stage": "searching"}
-            query = parse(resolve_follow_up(question, previous))
+            # "I have an exam in June. How does dropout work?" is a question about dropout.
+            asked_for = " ".join(
+                question[a:b] for a, b in split_sentences(question) if "?" in question[a:b]
+            )
+            query = parse(resolve_follow_up(asked_for if statements else question, previous))
             gathered = _gather(db, user_id, query, conversation.id)
             if isinstance(gathered, Draft):
                 draft = gathered
@@ -112,6 +117,15 @@ def ask(
                 )  # fmt: skip
                 yield {"type": "status", "stage": "checking"}
                 draft = _verify(query, draft)
+                if (
+                    draft.provider == "extractive"
+                    and not draft.abstained
+                    and not draft.notice
+                    and max(h.score for h in gathered) < WEAK_BELOW
+                ):
+                    draft.notice = (
+                        "This is a loose match. It may not answer your question directly."
+                    )
 
             log_event(
                 db, user_id, "assistant", question, asked.embedding, draft.sources,
@@ -211,6 +225,10 @@ def _acknowledge(remembered: list[str]) -> str:
 def _gather(db: Session, user_id, query: ParsedQuery, conversation_id) -> list[Hit] | Draft:
     if query.intent == "struggles":
         return _struggles(db, user_id)
+    if query.intent == "topics":
+        return _frequent_topics(db, user_id, query)
+    if query.intent == "activity":
+        return _activity(db, user_id, query)
     filters = Filters(since=query.since, until=query.until)
     if query.intent == "list_documents":
         return _list_documents(db, user_id, query, filters)
@@ -266,9 +284,9 @@ def _pair(db: Session, user_id, query: ParsedQuery, filters: Filters) -> list[Hi
 
 
 def _recent_concepts(
-    db: Session, user_id, since: datetime | None, until: datetime | None
+    db: Session, user_id, since: datetime | None, until: datetime | None, limit: int = 2
 ) -> list[str]:
-    """The two concepts studied most in a period: 'the two concepts I studied last month'."""
+    """The concepts studied most in a period: 'the two concepts I studied last month'."""
     where = [Entity.user_id == user_id, Entity.type == "concept", Document.is_current]
     if since:
         where.append(Document.created_at >= since)
@@ -282,7 +300,7 @@ def _recent_concepts(
             .where(*where)
             .group_by(Entity.id, Entity.name)
             .order_by((func.sum(EntityMention.count) * func.max(Entity.score)).desc(), Entity.name)
-            .limit(2)
+            .limit(limit)
         )
     )
 
@@ -300,6 +318,51 @@ def _list_documents(db: Session, user_id, query: ParsedQuery, filters: Filters) 
     for i, h in enumerate(sources, start=1):
         lines.append(f"- {h.title} [{i}]")
     return Draft("\n".join(lines), sources, "extractive", computed=True)
+
+
+def _frequent_topics(db: Session, user_id, query: ParsedQuery) -> Draft:
+    lines = []
+    topics = [] if query.since else db.scalars(
+        select(Topic)
+        .where(Topic.user_id == user_id)
+        .order_by(Topic.document_count.desc(), Topic.chunk_count.desc())
+        .limit(6)
+    ).all()  # fmt: skip
+    if topics:
+        lines.append("The topics that take up most of what you have saved:")
+        lines += [
+            f"- {t.label}: {t.chunk_count} passage{'s' * (t.chunk_count != 1)} in "
+            f"{t.document_count} document{'s' * (t.document_count != 1)}"
+            for t in topics
+        ]
+    concepts = _recent_concepts(db, user_id, query.since, query.until, 6)
+    if concepts:
+        lines.append("The concepts that come up most often: " + ", ".join(concepts) + ".")
+    if not lines:
+        return _abstain(query, [])
+    return Draft("\n".join(lines), [], "extractive", computed=True)
+
+
+def _activity(db: Session, user_id, query: ParsedQuery) -> Draft:
+    where = [Document.user_id == user_id, Document.is_current, Document.created_at >= query.since]
+    if query.until:
+        where.append(Document.created_at < query.until)
+    total = db.scalar(select(func.count()).select_from(Document).where(*where))
+    if not total:
+        return Draft(
+            "You did not save anything in that period.", [], "extractive", computed=True
+        )  # fmt: skip
+    titles = db.scalars(
+        select(Document.title).where(*where).order_by(Document.created_at.desc()).limit(10)
+    ).all()
+    lines = [f"You saved {total} document{'s' * (total != 1)} in that period:"]
+    lines += [f"- {t}" for t in titles]
+    if total > len(titles):
+        lines.append(f"- and {total - len(titles)} more")
+    concepts = _recent_concepts(db, user_id, query.since, query.until, 6)
+    if concepts:
+        lines.append("They are mostly about " + ", ".join(concepts) + ".")
+    return Draft("\n".join(lines), [], "extractive", computed=True)
 
 
 def _struggles(db: Session, user_id) -> Draft:
@@ -391,7 +454,8 @@ def _best_sentences(question: str, sources: list[tuple[int, Hit]], limit: int) -
         return [f"{re.sub(r'\s+', ' ', s.text)[:300]} [{n}]" for n, s in sources[:1]]
     # The heading and source relevance give context a lone sentence lacks.
     logits = models.rerank(
-        question, [f"{s.heading}. {t}" if s.heading else t for _, _, t, s in pool]
+        question,
+        [in_context(s.title, s.heading, t) if s.kind == "chunk" else t for _, _, t, s in pool],
     )
     scores = [
         0.75 * retrieval.sigmoid(float(x)) + 0.25 * p[3].score

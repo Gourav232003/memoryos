@@ -3,7 +3,7 @@
 Three sources, in descending order of confidence:
   1. copular definitions   "X is a type of Y"           -> Y includes X
   2. verbs and enumerations "X includes A, B and C"     -> X includes A | B | C
-  3. co-occurrence with positive pointwise mutual information -> related_to
+  3. sentences that mention both, when that recurs or the two are close in meaning -> related_to
 """
 
 from __future__ import annotations
@@ -13,8 +13,11 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from itertools import combinations
 
+import numpy as np
+
 from .entities import normalise, trim_phrase
 
+MIN_CLOSENESS = 0.40
 RELATION_TYPES = (
     "includes",
     "uses",
@@ -103,7 +106,7 @@ class _Linker:
     def link(self, token) -> str | None:
         nc = self.by_token.get(token.i)
         if nc is None:
-            norm = normalise(token.text) if token.tag_ == "VBG" else ""
+            norm = normalise(token.text)
             return norm if norm in self.known else None
         toks = trim_phrase(nc)
         # Longest known suffix wins: "a deep neural network" -> "neural network".
@@ -126,7 +129,10 @@ def _pobjs(prep):
     return [c for c in prep.children if c.dep_ == "pobj"]
 
 
-def extract_relations(docs, known: set[str], max_related: int = 40) -> list[ExtractedRelation]:
+def extract_relations(
+    docs, known: set[str], vectors: dict[str, np.ndarray] | None = None, max_related: int = 40
+) -> list[ExtractedRelation]:
+    """`vectors` holds a unit-length embedding per entity name and is optional."""
     out: list[ExtractedRelation] = []
     pair_counts: Counter = Counter()
     pair_example: dict[tuple[str, str], tuple[str, int]] = {}
@@ -195,9 +201,11 @@ def extract_relations(docs, known: set[str], max_related: int = 40) -> list[Extr
         if frozenset((a, b)) in typed:
             continue
         npmi = _npmi(n, entity_sents[a], entity_sents[b], n_sents)
-        if n >= 2 and npmi > 0.2:
+        close = float(vectors[a] @ vectors[b]) if vectors else 0.0
+        # One shared sentence is enough only when the two also mean related things.
+        if (n >= 2 and npmi > 0.2) or close >= MIN_CLOSENESS:
             text, i = pair_example[a, b]
-            conf = round(min(0.65, 0.3 + 0.25 * npmi + 0.05 * n), 3)
+            conf = round(min(0.65, 0.3 + 0.2 * max(npmi, close) + 0.05 * n), 3)
             related.append(ExtractedRelation(a, b, "related_to", conf, text, i))
     related.sort(key=lambda r: -r.confidence)
     return _dedupe(out) + related[:max_related]

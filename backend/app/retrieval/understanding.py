@@ -16,7 +16,7 @@ MONTHS = [
 class ParsedQuery:
     text: str  # as asked
     search_text: str  # without time expressions and request phrasing
-    intent: str = "answer"  # answer | list_documents | struggles | compare
+    intent: str = "answer"  # answer | list_documents | struggles | compare | topics | activity
     since: datetime | None = None
     until: datetime | None = None
     compare: list[str] = field(default_factory=list)
@@ -90,6 +90,18 @@ _STRUGGLE = re.compile(
     r"|(topics?|concepts?|what) .{0,20}(don'?t|do not) (I )?understand|should I (study|review|revise|learn) next)\b",
     re.I,
 )
+_TOPICS = re.compile(
+    r"\b(what|which)\b.{0,20}\b(topics?|subjects?|concepts?|themes?)\b.{0,40}"
+    r"\b(most|often|frequent\w*|usually|recurring)\b"
+    r"|\bmost (discussed|common|frequent|studied) (topics?|subjects?|concepts?|themes?)\b",
+    re.I,
+)
+# What is left of "What did I add last week?" once the time expression has been taken out.
+_ACTIVITY = re.compile(
+    r"^what (did|have|was|were) I (been )?"
+    r"(add|save|upload|read|learn|study|write|work|do|review)\w*( on| about)?$",
+    re.I,
+)
 _COMPARE = [
     re.compile(
         r"\b(?:difference|differences|distinction)s? between (.+?) and (.+?)(?:[?.,]|$)", re.I
@@ -109,6 +121,10 @@ def parse(text: str, now: datetime | None = None) -> ParsedQuery:
 
     if _STRUGGLE.search(text):
         query.intent = "struggles"
+    elif _TOPICS.search(rest):
+        query.intent = "topics"
+    elif since and _ACTIVITY.search(rest.strip(" ?.!,")):
+        query.intent = "activity"
     elif _LIST.search(rest):
         query.intent = "list_documents"
     else:

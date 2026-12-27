@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 
 from app.core.cache import cached_query_embedding
 from app.db.models import Chunk, Document, Memory, MemoryEvidence, Message
+from memoryos_ml.chunking import in_context
 from memoryos_ml.models import get_models
 
 CANDIDATES = 40
@@ -187,7 +188,9 @@ def sigmoid(x: float) -> float:
 
 
 def rerank_hits(query: str, hits: list[Hit]) -> list[Hit]:
-    passages = [f"{h.heading}. {h.text}" if h.heading else h.text for h in hits]
+    passages = [
+        in_context(h.title, h.heading, h.text) if h.kind == "chunk" else h.text for h in hits
+    ]
     for h, logit in zip(hits, get_models().rerank(query, passages), strict=True):
         h.score = round(sigmoid(float(logit)), 4)
     return sorted(hits, key=lambda h: (-h.score, -h.fused))

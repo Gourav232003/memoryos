@@ -27,7 +27,7 @@ class ModelConfig:
         default_factory=lambda: os.getenv("RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L6-v2")
     )
     nli: str = field(
-        default_factory=lambda: os.getenv("NLI_MODEL", "cross-encoder/nli-deberta-v3-small")
+        default_factory=lambda: os.getenv("NLI_MODEL", "cross-encoder/nli-deberta-v3-xsmall")
     )
     spacy: str = field(default_factory=lambda: os.getenv("SPACY_MODEL", "en_core_web_sm"))
     device: str = field(default_factory=lambda: os.getenv("ML_DEVICE", "cpu"))

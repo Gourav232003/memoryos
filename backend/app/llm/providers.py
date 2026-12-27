@@ -134,7 +134,12 @@ class LocalProvider:
                 return_dict=True,
             )
             with torch.inference_mode():
-                out = model.generate(**inputs, max_new_tokens=320, do_sample=False)
+                out = model.generate(
+                    **inputs,
+                    max_new_tokens=320,
+                    max_time=get_settings().llm_timeout_seconds,
+                    do_sample=False,
+                )
             return tokenizer.decode(
                 out[0][inputs["input_ids"].shape[1] :], skip_special_tokens=True
             )

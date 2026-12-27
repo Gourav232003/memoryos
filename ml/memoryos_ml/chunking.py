@@ -34,6 +34,14 @@ class Chunk:
     words: int
 
 
+def in_context(title: str | None, heading: str | None, text: str) -> str:
+    """The passage preceded by its document title and heading, for embedding and reranking."""
+    lead = [title] if title else []
+    if heading and heading != title:
+        lead.append(heading)
+    return ". ".join([*lead, text])
+
+
 def split_sentences(text: str, offset: int = 0) -> list[tuple[int, int]]:
     """Sentence spans as (start, end) offsets."""
     spans, start = [], 0

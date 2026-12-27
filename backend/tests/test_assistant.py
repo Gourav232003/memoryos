@@ -82,6 +82,26 @@ def test_list_documents(library):
     assert "Sourdough" not in m["content"]
 
 
+def test_a_statement_before_a_question_does_not_become_the_answer(library):
+    m, _, _ = ask(library, "I am studying for an exam in June. Who introduced the perceptron?")
+    assert "Frank Rosenblatt" in m["content"] and "exam" not in m["content"]
+    assert m["meta"]["remembered"] == ["I am studying for an exam in June."]
+
+
+def test_most_discussed_topics(library):
+    m, _, _ = ask(library, "What topics have I discussed most frequently?")
+    topics = library.get("/discoveries/topics").json()
+    assert m["meta"]["computed"] and not m["meta"]["abstained"]
+    assert topics and all(t["label"] in m["content"] for t in topics[:6])
+
+
+def test_activity_in_a_period(library):
+    m, _, _ = ask(library, "What did I add this week?")
+    assert "You saved 3 documents" in m["content"] and "Machine Learning Basics" in m["content"]
+    m, _, _ = ask(library, "What did I add last year?")
+    assert "did not save anything" in m["content"]
+
+
 def test_struggles_use_question_history(library):
     for _ in range(2):
         ask(library, "How do black holes evaporate?")

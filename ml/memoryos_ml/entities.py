@@ -26,283 +26,59 @@ ENTITY_TYPES = {
 }
 
 _GENERIC = set(
-    [
-        "thing",
-        "things",
-        "way",
-        "ways",
-        "example",
-        "examples",
-        "case",
-        "cases",
-        "part",
-        "parts",
-        "number",
-        "numbers",
-        "lot",
-        "kind",
-        "kinds",
-        "type",
-        "types",
-        "one",
-        "ones",
-        "use",
-        "uses",
-        "time",
-        "times",
-        "point",
-        "points",
-        "fact",
-        "facts",
-        "idea",
-        "ideas",
-        "result",
-        "results",
-        "problem",
-        "problems",
-        "question",
-        "questions",
-        "answer",
-        "answers",
-        "people",
-        "person",
-        "user",
-        "users",
-        "step",
-        "steps",
-        "set",
-        "sets",
-        "section",
-        "chapter",
-        "figure",
-        "table",
-        "note",
-        "notes",
-        "document",
-        "documents",
-        "page",
-        "pages",
-        "author",
-        "authors",
-        "something",
-        "anything",
-        "everything",
-        "nothing",
-        "someone",
-        "it",
-        "they",
-        "this",
-        "that",
-        "these",
-        "those",
-        "which",
-        "what",
-        "who",
-        "day",
-        "days",
-        "week",
-        "weeks",
-        "month",
-        "months",
-        "year",
-        "years",
-        "today",
-        "yesterday",
-        "tomorrow",
-        "today's",
-        "goal",
-        "goals",
-        "difference",
-        "differences",
-        "amount",
-        "amounts",
-        "value",
-        "values",
-        "term",
-        "terms",
-        "form",
-        "forms",
-        "order",
-        "end",
-        "start",
-        "reason",
-        "reasons",
-        "place",
-        "places",
-        "world",
-        "life",
-        "work",
-        "order",
-        "side",
-        "sides",
-        "hand",
-        "hands",
-        "top",
-        "bottom",
-        "level",
-        "levels",
-        "area",
-        "areas",
-        "group",
-        "groups",
-        "range",
-        "name",
-        "names",
-        "word",
-        "words",
-        "line",
-        "lines",
-        "item",
-        "items",
-        "majority",
-        "combination",
-        "variety",
-        "addition",
-        "practice",
-        "order",
-        "effect",
-        "effects",
-        "change",
-        "changes",
-        "purpose",
-        "approach",
-        "approaches",
-        "method",
-        "methods",
-        "technique",
-        "techniques",
-        "process",
-        "processes",
-        "system",
-        "systems",
-        "data",
-        "input",
-        "output",
-        "inputs",
-        "outputs",
-        "information",
-        "detail",
-        "details",
-        "main",
-        "other",
-        "others",
-        "many",
-        "several",
-        "few",
-        "source",
-        "sources",
-        "topic",
-        "topics",
-        "subject",
-        "subjects",
-        "minute",
-        "minutes",
-        "hour",
-        "hours",
-        "second",
-        "seconds",
-    ]
+    """
+    addition amount amounts answer answers anything approach approaches area areas author
+    authors bottom case cases change changes chapter combination data day days detail details
+    difference differences document documents effect effects end everything example examples
+    fact facts few figure form forms goal goals group groups hand hands hour hours idea ideas
+    information input inputs it item items kind kinds level levels life line lines lot main
+    majority many method methods minute minutes month months name names note notes nothing
+    number numbers one ones order other others output outputs page pages part parts people
+    person place places point points practice problem problems process processes purpose
+    question questions range reason reasons result results second seconds section set sets
+    several side sides someone something source sources start step steps subject subjects
+    system systems table technique techniques term terms that these they thing things this
+    those time times today today's tomorrow top topic topics type types use user users uses
+    value values variety way ways week weeks what which who word words work world year years
+    yesterday
+    """.split()
+)
+# Too vague alone, but meaningful with a modifier ("learning rate", "sequence length").
+_GENERIC_ALONE = _GENERIC | set(
+    """
+    advantage afternoon aspect average behaviour benefit benefits choice choices column columns
+    compromise condition copy cost costs count direction disadvantage evening experience
+    feature fraction gap guess guide half height issue issues length list lists maximum measure
+    minimum moment morning night option pair pairs paragraph percent percentage piece pieces
+    position property quarter rate reading role row rows rule rules searching sentence
+    sentences series share sign situation size speed splitting standard statement structure sum
+    task tasks text total version versions width
+    """.split()
 )
 # Third-person verbs the tagger sometimes reads as plural nouns ("Dropout prevents ...").
 _VERB_TAILS = set(
-    [
-        "prevents",
-        "reduces",
-        "uses",
-        "requires",
-        "causes",
-        "improves",
-        "increases",
-        "produces",
-        "measures",
-        "assigns",
-        "learns",
-        "allows",
-        "helps",
-        "makes",
-        "gives",
-        "takes",
-        "stores",
-        "shows",
-        "computes",
-        "combines",
-        "controls",
-    ]
+    """
+    absorbs allows assigns becomes builds causes changes combines computes concentrates
+    contains controls converts creates delays depends describes explains falls gathers gives
+    happens helps holds improves includes increases influences keeps leads learns makes means
+    measures needs occurs oscillates prevents produces provides reduces releases requires
+    rewards rises runs shows stores supports takes uses works
+    """.split()
 )
 _EDGE_POS = {"DET", "PRON", "NUM", "ADV", "PUNCT", "SYM", "PART", "ADP", "CCONJ", "SCONJ", "SPACE"}
 _WEAK_ADJ = set(
-    [
-        "new",
-        "good",
-        "bad",
-        "great",
-        "small",
-        "large",
-        "big",
-        "same",
-        "different",
-        "various",
-        "many",
-        "several",
-        "other",
-        "certain",
-        "main",
-        "common",
-        "simple",
-        "important",
-        "useful",
-        "possible",
-        "whole",
-        "entire",
-        "next",
-        "last",
-        "first",
-        "second",
-        "third",
-        "final",
-        "single",
-        "multiple",
-        "own",
-        "such",
-        "typical",
-        "similar",
-        "particular",
-        "specific",
-        "general",
-        "popular",
-        "overall",
-        "high",
-        "low",
-        "higher",
-        "lower",
-        "better",
-        "best",
-        "worst",
-        "more",
-        "most",
-        "less",
-        "least",
-        "key",
-        "basic",
-        "modern",
-        "real",
-        "actual",
-        "full",
-        "current",
-        "recent",
-        "early",
-        "late",
-        "long",
-        "short",
-        "few",
-        "enough",
-        "huge",
-        "tiny",
-        "single",
-        "separate",
-        "single",
-        "individual",
-    ]
+    """
+    absorbed abundant actual additional appropriate bad basic best better big certain cheap
+    classic clear close cold common consistent correct crucial current decreasing different
+    difficult direct early easy enough entire essential expensive extra extracted famous fast
+    fastest few final first full further general good great hard healthy high higher hot huge
+    important increasing individual key large last late least less little long low lower main
+    major many minor modern more most much multiple necessary new next nice normal obvious
+    ordinary original other overall own particular past poor popular possible previous real
+    recent remaining rest right same second separate several short similar simple single slow
+    slowest small specific strong such sufficient suitable third tiny typical useful usual
+    various wasteful weak whole worst wrong
+    """.split()
 )
 
 
@@ -352,16 +128,40 @@ def trim_phrase(tokens):
     return toks
 
 
-def gerund_concepts(doc):
-    """Bare gerunds used as nouns ("overfitting"), which noun chunking misses."""
+def bare_concepts(doc):
+    """One-word concepts that noun chunking misses.
+
+    These are gerunds used as nouns ("overfitting"), and sentence subjects that the tagger does
+    not recognise as nouns ("Dropout switches off ...").
+    """
+    chunked = {t.i for nc in doc.noun_chunks for t in nc}
     for t in doc:
-        if (
-            t.tag_ == "VBG"
-            and len(t) > 6
-            and t.dep_ in {"nsubj", "nsubjpass", "dobj", "pobj", "conj", "attr", "xcomp"}
-            and not any(c.dep_ in {"dobj", "advmod", "aux"} for c in t.children)
+        if t.lower_ in _GENERIC_ALONE or t.is_stop or not t.is_alpha:
+            continue
+        if t.tag_ == "VBG":
+            if (
+                len(t) > 6
+                and t.dep_ in {"nsubj", "nsubjpass", "dobj", "pobj", "conj", "attr", "xcomp"}
+                and not any(c.dep_ in {"dobj", "advmod", "aux"} for c in t.children)
+            ):
+                yield t
+        elif (
+            len(t) > 4
+            and t.i not in chunked
+            and t.dep_ in {"nsubj", "nsubjpass"}
+            and t.pos_ in {"NOUN", "PROPN", "ADJ"}
         ):
             yield t
+
+
+def _swallowed_verb(sent) -> bool:
+    """A finished sentence without a verb: the tagger has read it as part of a noun phrase.
+
+    "The loss oscillates." must not become the concept "loss oscillates".
+    """
+    return sent.text.rstrip().endswith((".", "!", "?")) and not any(
+        t.pos_ in {"VERB", "AUX"} for t in sent
+    )
 
 
 def _concept_from_chunk(nc):
@@ -370,14 +170,16 @@ def _concept_from_chunk(nc):
         return None
     if toks[-1].pos_ not in {"NOUN", "PROPN", "X", "ADJ", "VERB"}:
         return None
-    if any(t.is_punct and t.text not in {"-", "/"} for t in toks):
+    if any(t.is_punct and t.text not in {"-", "/"} or t.pos_ == "CCONJ" for t in toks):
+        return None
+    if len(toks) > 1 and _swallowed_verb(nc.sent):
         return None
     text = nc.doc[toks[0].i : toks[-1].i + 1].text.strip()
     if len(text) < 3 or "\n" in text or not re.search(r"[A-Za-z]{2}", text):
         return None
     if re.search(r"[<>{}|=@\\]|https?:", text):
         return None
-    if len(toks) == 1 and (toks[0].lemma_.lower() in _GENERIC or toks[0].is_stop):
+    if len(toks) == 1 and (toks[0].lemma_.lower() in _GENERIC_ALONE or toks[0].is_stop):
         return None
     if toks[-1].lemma_.lower() in _GENERIC and len(toks) < 3:
         return None
@@ -435,7 +237,7 @@ def extract_entities(
             if text:
                 add(text, "concept", i)
                 covered.update(t.i for t in nc)
-        for t in gerund_concepts(doc):
+        for t in bare_concepts(doc):
             if t.i not in covered:
                 add(t.text, "concept", i)
 
@@ -453,7 +255,11 @@ def extract_entities(
     kept = [
         e
         for e in found.values()
-        if e.type != "concept" or e.count > 1 or len(e.norm) >= 9 or " " in e.norm or e.score >= 1.5
+        if e.type != "concept"
+        or e.count > 1
+        or e.score >= 3.3  # in a heading
+        # A long phrase seen once is more often a parsing slip than a concept.
+        or (len(e.norm.split()) < 4 and (len(e.norm) >= 9 or " " in e.norm or e.score >= 1.5))
     ]
     kept.sort(key=lambda e: (-e.score, e.norm))
     return kept[:limit]
@@ -461,17 +267,32 @@ def extract_entities(
 
 def _looks_like_concept(ent, kind: str) -> bool:
     text = ent.text.strip()
+    if len(ent) == 1 and not _capitalised_mid_sentence(ent):
+        return True
     if kind == "person":
         # Real names are capitalised words of proper-noun tokens.
         return not all(t.pos_ == "PROPN" and t.text[:1].isupper() for t in ent) or (
             len(ent) == 1 and text.isupper()
         )
     if kind == "place":
-        return text.isupper() and len(text) > 3
+        return text.isupper() and len(text) > 2 and text not in {"USA", "UAE"}
     if text.isupper() and len(text) <= 6:
         return True
     # Organisation names are proper nouns throughout.
     return any(t.pos_ in {"NOUN", "ADJ", "VERB"} for t in ent)
+
+
+def _capitalised_mid_sentence(ent) -> bool:
+    """Whether a one-word name keeps its capital inside a sentence and takes no article.
+
+    "Arabica is grown ..." is capitalised only because it comes first, and "the Moon" is no person.
+    """
+    word = ent.text
+    return any(
+        t.text == word and not t.is_sent_start and t.nbor(-1).lower_ not in {"the", "a", "an"}
+        for t in ent.doc
+        if t.i > 0
+    )
 
 
 def acronyms(text: str) -> dict[str, str]:

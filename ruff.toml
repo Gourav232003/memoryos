@@ -3,7 +3,7 @@ target-version = "py312"
 
 [lint]
 select = ["E", "F", "I", "B", "UP", "S", "SIM"]
-ignore = ["E501", "SIM102", "B008", "S101", "SIM108", "UP046"]
+ignore = ["SIM905", "E501", "SIM102", "B008", "S101", "SIM108", "UP046"]
 
 [lint.per-file-ignores]
 "**/tests/*" = ["S", "E402"]

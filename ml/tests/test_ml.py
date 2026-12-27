@@ -5,7 +5,7 @@ import pytest
 
 from memoryos_ml.chunking import PageSpan, chunk_text, split_sentences
 from memoryos_ml.clustering import cluster_topics
-from memoryos_ml.contradiction import comparable, contradiction_scores
+from memoryos_ml.contradiction import comparable, contradiction_scores, explain
 from memoryos_ml.entities import extract_entities, normalise
 from memoryos_ml.faithfulness import check_answer
 from memoryos_ml.memories import conversational_memories, extract_memories
@@ -101,6 +101,30 @@ def test_relations(parsed):
     assert ("neural network", "requires", "training data") in triples
 
 
+def test_vague_phrases_are_not_concepts(models):
+    docs = [
+        models.nlp()(
+            "The usual sign is a training loss that keeps falling. Dropout switches off a random "
+            "fraction of neurons. Arabica is grown at high altitude. Neil Armstrong walked on the "
+            "Moon. If the learning rate is too high, training and validation errors grow."
+        )
+    ]
+    found = {e.norm: e.type for e in extract_entities(docs)}
+    assert {"training loss", "learning rate"} <= set(found)
+    assert not {"usual sign", "sign", "training and validation error"} & set(found)
+    assert found["neil armstrong"] == "person"
+    assert found.get("arabica") in {None, "concept"} and found.get("moon") in {None, "concept"}
+
+
+def test_one_shared_sentence_relates_only_close_concepts(models):
+    docs = [models.nlp()("Light roasts and dark roasts both keep well next to a bicycle pump.")]
+    known = {"light roast", "dark roast", "bicycle pump"}
+    vectors = dict(zip(known, models.embed(list(known)), strict=True))
+    pairs = {frozenset((r.source, r.target)) for r in extract_relations(docs, known, vectors)}
+    assert pairs == {frozenset(("light roast", "dark roast"))}
+    assert not extract_relations(docs, known)
+
+
 def test_negated_relations_are_not_extracted(models):
     docs = [models.nlp()("Naive Bayes does not require gradient descent.")]
     known = {"naive bayes", "gradient descent"}
@@ -171,6 +195,14 @@ def test_comparable_requires_shared_subject(models):
     c = nlp("The transformer was introduced in 2017.")
     assert comparable(a, b)
     assert not comparable(a, c)
+    batch = nlp("Batch gradient descent uses the whole training set for every update.")
+    mini = nlp("Mini-batch gradient descent is the usual compromise, with batches of 32 examples.")
+    assert not comparable(batch, mini)
+
+
+def test_explanation_names_only_the_figures_that_differ():
+    text = explain("Apollo 11 landed on 20 July 1969.", "Apollo 11 landed in July 1970.")
+    assert text == "Different figures: 1969, 20 against 1970"
 
 
 # -- clustering and recommendation --------------------------------------------------------

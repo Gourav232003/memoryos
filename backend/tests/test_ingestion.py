@@ -1,13 +1,19 @@
 import io
 import zipfile
 
+import numpy as np
 import pytest
 from samples import ML_BASICS, SOURDOUGH, docx, pdf
+from sqlalchemy import select
 
 from app.core.errors import InvalidFile, TooLarge
+from app.db.models import Chunk, Document
+from app.db.session import session_scope
 from app.ingestion.extract import extract
 from app.ingestion.safety import looks_like_injection
 from app.ingestion.validation import clean_filename, validate_upload
+from memoryos_ml.chunking import in_context
+from memoryos_ml.models import get_models
 
 
 def ready(account, response):
@@ -188,6 +194,18 @@ def test_failed_version_leaves_the_old_one_current(account):
     failed = account.get(f"/documents/{r.json()['id']}").json()
     assert failed["status"] == "failed" and "OCR" in failed["error"]
     assert account.get(f"/documents/{v1['id']}").json()["is_current"]
+
+
+def test_passages_are_stored_with_their_own_embedding(account):
+    ready(account, account.upload("bread.md", SOURDOUGH))
+    with session_scope() as db:
+        rows = db.execute(select(Chunk.text, Chunk.heading, Chunk.embedding, Document.title).join(
+            Document, Document.id == Chunk.document_id
+        )).all()  # fmt: skip
+    texts = [in_context(r.title, r.heading, r.text) for r in rows]
+    expected = get_models().embed(texts)
+    for r, v in zip(rows, expected, strict=True):
+        assert float(np.asarray(r.embedding) @ v) > 0.999
 
 
 def test_flagged_passages_do_not_become_memories(account):

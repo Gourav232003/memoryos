@@ -15,6 +15,7 @@ import numpy as np
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
+from app.core.config import EMBEDDING_DIM
 from app.db.models import (
     Chunk,
     Document,
@@ -45,7 +46,7 @@ def refresh(db: Session, user_id: uuid.UUID) -> None:
         .where(Chunk.user_id == user_id, Chunk.active, ~Chunk.flagged)
         .order_by(Chunk.document_id, Chunk.ordinal)
     ).all()
-    vectors = np.array([r.embedding for r in rows], dtype=np.float32).reshape(len(rows), -1)
+    vectors = np.array([r.embedding for r in rows], dtype=np.float32).reshape(-1, EMBEDDING_DIM)
     concepts: dict[uuid.UUID, list[str]] = defaultdict(list)
     spread: dict[str, set[uuid.UUID]] = defaultdict(set)
     by_document: dict[uuid.UUID, Counter] = defaultdict(Counter)

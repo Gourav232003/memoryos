@@ -18,7 +18,7 @@ from app.db.models import Activity, Chunk, Document, EntityMention, RelationEvid
 from app.db.session import session_scope
 from app.graph import engine as graph
 from app.memory import engine as memory
-from memoryos_ml.chunking import chunk_text
+from memoryos_ml.chunking import chunk_text, in_context
 from memoryos_ml.entities import ExtractedEntity, acronyms, extract_entities
 from memoryos_ml.memories import extract_memories
 from memoryos_ml.models import get_models
@@ -85,8 +85,8 @@ def _process(db: Session, document_id: uuid.UUID) -> dict:
     if extracted.title and not doc.meta.get("title_set_by_user"):
         doc.title = extracted.title
 
-    # Headings carry meaning the passage may not repeat, so they are embedded with it.
-    vectors = models.embed([f"{p.heading}. {p.text}" if p.heading else p.text for p in pieces])
+    # A passage rarely repeats what its document is about, so it is embedded with its context.
+    vectors = models.embed([in_context(doc.title, p.heading, p.text) for p in pieces])
     flags = [looks_like_injection(f"{p.heading or ''}\n{p.text}") for p in pieces]
     nlp = models.nlp()
     parsed = [
@@ -99,7 +99,12 @@ def _process(db: Session, document_id: uuid.UUID) -> dict:
     ]
     headings = [None if f else p.heading for p, f in zip(pieces, flags, strict=True)]
     entities = extract_entities(parsed, headings)
-    relations = extract_relations(parsed, {e.norm for e in entities})
+    names = models.embed([e.name for e in entities])
+    relations = extract_relations(
+        parsed,
+        {e.norm for e in entities},
+        dict(zip((e.norm for e in entities), names, strict=True)),
+    )
     aliases = acronyms(extracted.text)
     entities = _apply_aliases(entities, aliases)
     known = {e.norm: e.score for e in entities}
