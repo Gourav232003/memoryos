@@ -68,21 +68,25 @@ def cluster_topics(
 
 
 def _best_partition(vectors: np.ndarray, max_topics: int) -> np.ndarray:
-    from sklearn.cluster import AgglomerativeClustering, KMeans
+    from scipy.cluster.hierarchy import fcluster, linkage
+    from sklearn.cluster import KMeans
     from sklearn.metrics import silhouette_score
 
     n = len(vectors)
     upper = min(max_topics, n - 1, max(2, int(math.sqrt(n) * 2)))
+    # One linkage tree serves every candidate k. It is quadratic in memory, so very large
+    # libraries fall back to k-means.
+    tree = linkage(vectors, method="average", metric="cosine") if n <= 4000 else None
     best, best_score = np.zeros(n, dtype=int), 0.02
     for k in range(2, upper + 1):
-        if n <= 3000:
-            labels = AgglomerativeClustering(k, metric="cosine", linkage="average").fit_predict(
-                vectors
-            )
+        if tree is not None:
+            labels = fcluster(tree, k, criterion="maxclust")
         else:
-            labels = KMeans(k, n_init=2, random_state=0).fit_predict(vectors)
+            labels = KMeans(k, n_init=1, random_state=0).fit_predict(vectors)
+        if not 1 < len(set(labels)) < n:
+            continue
         score = silhouette_score(
-            vectors, labels, metric="cosine", sample_size=min(n, 2000), random_state=0
+            vectors, labels, metric="cosine", sample_size=min(n, 1000), random_state=0
         )
         if score > best_score:
             best, best_score = labels, score

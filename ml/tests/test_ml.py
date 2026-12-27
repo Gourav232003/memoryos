@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+
 from memoryos_ml.chunking import PageSpan, chunk_text, split_sentences
 from memoryos_ml.clustering import cluster_topics
 from memoryos_ml.contradiction import comparable, contradiction_scores

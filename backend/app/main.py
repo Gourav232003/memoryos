@@ -8,10 +8,12 @@ from contextlib import asynccontextmanager
 
 import structlog
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import auth, health
+from app import jobs
+from app.api import auth, dashboard, discoveries, documents, graph, health, memories, search
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.logging import configure_logging, get_logger
@@ -21,6 +23,9 @@ log = get_logger("app")
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # With RQ the worker recovers interrupted jobs; otherwise this process owns them.
+    if get_settings().job_backend == "thread":
+        await run_in_threadpool(jobs.recover)
     yield
 
 
@@ -77,7 +82,7 @@ def create_app() -> FastAPI:
         log.exception("unhandled_error", path=request.url.path, exc_info=exc)
         return JSONResponse({"detail": "Something went wrong on our side."}, status_code=500)
 
-    for module in (auth, health):
+    for module in (auth, documents, memories, search, graph, discoveries, dashboard, health):
         app.include_router(module.router, prefix="/api/v1")
     return app
 

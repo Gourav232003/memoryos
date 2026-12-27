@@ -472,3 +472,18 @@ def _looks_like_concept(ent, kind: str) -> bool:
         return True
     # Organisation names are proper nouns throughout.
     return any(t.pos_ in {"NOUN", "ADJ", "VERB"} for t in ent)
+
+
+def acronyms(text: str) -> dict[str, str]:
+    """Normalised acronym -> normalised long form, for patterns like "long form (LF)"."""
+    out: dict[str, str] = {}
+    for m in re.finditer(r"\(([A-Z][A-Za-z]{1,7}s?)\)", text):
+        short = m.group(1).rstrip("s")
+        letters = short.lower()
+        words = re.findall(r"[A-Za-z]+", text[max(0, m.start() - 100) : m.start()])
+        candidate = words[-len(letters) :]
+        if len(candidate) == len(letters) and all(
+            w[0].lower() == c for w, c in zip(candidate, letters, strict=True)
+        ):
+            out[normalise(short)] = normalise(" ".join(candidate))
+    return out
