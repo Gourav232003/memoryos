@@ -1,0 +1,1038 @@
+{
+ "provider": "local",
+ "answerable": 50,
+ "unanswerable": 16,
+ "answered": 0.92,
+ "correct (all answerable)": 0.82,
+ "correct (when answered)": 0.8913,
+ "cites the right source": 1.0,
+ "faithful sentences (independent judge)": 0.973,
+ "sentences judged": 74,
+ "declined unanswerable": 0.625,
+ "sentences removed by the checker": 64,
+ "p50 ms": 3718,
+ "p95 ms": 15449,
+ "details": [
+  {
+   "question": "What does backpropagation compute?",
+   "answerable": true,
+   "answer": "Backpropagation computes the gradient of the loss function with respect to every weight in the network. [1] This information is used to adjust the weights during training through an optimisation process. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 9533,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why do the first layers of a deep sigmoid network learn so slowly?",
+   "answerable": true,
+   "answer": "The first layers of a deep sigmoid network learn slowly due to the vanishing gradient problem. [1] This makes learning difficult in these early stages. [1]",
+   "abstained": false,
+   "removed": [
+    "When using the sigmoid activation function, gradients become very small as they propagate backward through the network, especially in the early layers where there are many inputs.",
+    "The rectified linear unit (ReLU) helps alleviate this issue by having a constant derivative of 1 for all positive inputs, which allows gradients to flow more freely throughout the network.",
+    "Additionally, residual connections provide an alternative pathway for gradients, helping to mitigate the vanishing gradient problem."
+   ],
+   "notice": null,
+   "ms": 9404,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    false
+   ],
+   "unfaithful": [
+    "This makes learning difficult in these early stages."
+   ]
+  },
+  {
+   "question": "Which activation function helps with vanishing gradients?",
+   "answerable": true,
+   "answer": "The rectified linear unit (ReLU) helps with vanishing gradients. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 1856,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What happens if a network has no non-linearity?",
+   "answerable": true,
+   "answer": "If a neural network lacks a non-linear activation function, all the layers will essentially perform a linear transformation on their input. [1]",
+   "abstained": false,
+   "removed": [
+    "This means that each layer reduces the dimensionality of the problem space by projecting the data onto a lower-dimensional subspace defined by the weights learned during training.",
+    "As a result, the network cannot learn complex patterns or relationships within the data because these transformations become redundant and fail to capture any form of non-linearity present in the original dataset.",
+    "Essentially, without non-linearity, the network becomes equivalent to a series of linear models stacked together, which limits its ability to solve problems involving nonlinear features or interactions."
+   ],
+   "notice": null,
+   "ms": 10157,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How should weights be initialised for ReLU?",
+   "answerable": true,
+   "answer": "Weights should be initialised according to He's initialisation method, which scales the random starting weights by the number of incoming connections. [1]",
+   "abstained": false,
+   "removed": [
+    "This approach was specifically designed for ReLU layers to mitigate issues related to weight scaling."
+   ],
+   "notice": null,
+   "ms": 3839,
+   "correct": false,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How can I tell that a model is overfitting?",
+   "answerable": true,
+   "answer": "Overfitting happens when a model memorises noise in its training data and then performs poorly on new examples. [1] The usual sign is a training loss that keeps falling while the validation loss starts to rise. [1] Underfitting is the opposite problem: the model is too simple to capture the pattern, and both training and validation errors stay high. [2]",
+   "abstained": false,
+   "removed": [
+    "A model is likely overfitting if it performs well on the training data but poorly on unseen test data.",
+    "This indicates that the model has learned the noise in the training data rather than capturing the underlying patterns."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 4290,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Which penalty is useful for choosing features?",
+   "answerable": true,
+   "answer": "L1 regularisation adds the sum of absolute weights and drives many of them to exactly zero, which makes it useful for feature selection. [1]",
+   "abstained": false,
+   "removed": [
+    "L1 regularisation is useful for feature selection because it adds the sum of absolute weights and forces many weights to exactly zero, effectively removing some features from the model."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 3112,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Is dropout used when making predictions?",
+   "answerable": true,
+   "answer": "Dropout switches off a random fraction of neurons at each training step, so the network cannot rely on any single unit. [1] Dropout is disabled at prediction time. [1]",
+   "abstained": false,
+   "removed": [
+    "No, dropout is used during training but not during prediction."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 1778,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "When does early stopping end training?",
+   "answerable": true,
+   "answer": "Early stopping ends training when the validation loss no longer improves after a certain number of epochs. [1]",
+   "abstained": false,
+   "removed": [
+    "This helps prevent overfitting by halting further training if the model starts to perform worse on unseen data."
+   ],
+   "notice": null,
+   "ms": 3718,
+   "correct": false,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is the difference between L1 and L2 regularisation?",
+   "answerable": true,
+   "answer": "L1 regularisation adds the sum of absolute weights to the loss function, driving some weights to exactly zero, making it effective for feature selection. [1]",
+   "abstained": false,
+   "removed": [
+    "In contrast, L2 regularisation adds the sum of squared weights, pushing all weights towards smaller values but keeping most non-zero.",
+    "Both penalties are used as hyperparameters to control model complexity."
+   ],
+   "notice": null,
+   "ms": 5929,
+   "correct": false,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What goes wrong when the step size is too large in gradient descent?",
+   "answerable": true,
+   "answer": "The size of each step is controlled by the learning rate. [1] If the learning rate is too high, the loss oscillates or diverges; if it is too low, training takes far longer than it needs to. [1]",
+   "abstained": false,
+   "removed": [
+    "When the step size is too large in gradient descent, the algorithm can overshoot the minimum point of the function being optimized.",
+    "This results in oscillations around the minimum or even divergence from the optimal solution."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 3921,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Who published the Adam optimiser and when?",
+   "answerable": true,
+   "answer": "Diederik Kingma and Jimmy Ba published Adam in 2014. [1]",
+   "abstained": false,
+   "removed": [
+    "Diederik Kingma and Jimmy Ba published the Adam optimiser in 2014."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 2162,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What does momentum do?",
+   "answerable": true,
+   "answer": "Momentum accumulates a moving average of past gradients, which speeds up progress along consistent directions and dampens oscillation. [1]",
+   "abstained": false,
+   "removed": [
+    "Momentum accumulates a moving average of past gradients, which helps speed up progress along consistent directions and reduces oscillations in the optimization process."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 2732,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why use a warm-up schedule?",
+   "answerable": true,
+   "answer": "A warm-up schedule raises the learning rate gradually over the first steps, which stabilises the training of transformers. [1]",
+   "abstained": false,
+   "removed": [
+    "To stabilize the training process during the initial stages of gradient descent optimization for transformer models, a warm-up schedule gradually increases the learning rate until reaching its maximum value at some point before the full schedule begins.",
+    "This gradual increase helps prevent the model from overshooting the optimal solution early on, ensuring more stable convergence throughout the training phase."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 5275,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "When was the transformer introduced?",
+   "answerable": true,
+   "answer": "The transformer was introduced in 2017 in the paper \"Attention Is All You Need\" by researchers at Google. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 2524,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why is the attention score divided by the square root of the key dimension?",
+   "answerable": true,
+   "answer": "The attention weight between two tokens is the dot product of query and key, divided by the square root of the key dimension and passed through a softmax. [1]",
+   "abstained": false,
+   "removed": [
+    "The attention score is divided by the square root of the key dimension because this operation normalizes the scores such that their sum over all keys equals 1.",
+    "This normalization ensures that each head attends equally to all inputs, which helps in balancing the contributions of different parts of the input during multi-head attention."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 5353,
+   "correct": false,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why are long documents expensive for transformers?",
+   "answerable": true,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 228
+  },
+  {
+   "question": "What is the difference between BERT and GPT?",
+   "answerable": true,
+   "answer": "BERT is an encoder-only model trained to predict masked words, while GPT is a decoder-only model trained to predict the next token. [1] T5 uses both an encoder and a decoder and treats every task as text-to-text. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 4068,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How do transformers know the order of words?",
+   "answerable": true,
+   "answer": "Attention alone ignores word order, so positional encodings are added to the token embeddings. [1]",
+   "abstained": false,
+   "removed": [
+    "Transformers use positional encodings to encode information about the relative positions of tokens within the input sequence.",
+    "This allows the model to understand the context of each word based on its position in the sequence, even when dealing with very long sequences."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 4205,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why is accuracy misleading for fraud detection?",
+   "answerable": true,
+   "answer": "It misleads when classes are imbalanced: a model that never predicts fraud is 99.9 percent accurate if one transaction in a thousand is fraudulent. [1]",
+   "abstained": false,
+   "removed": [
+    "Accuracy can be misleading because it does not account for class imbalance.",
+    "In fraud detection, even if a model never predicts fraud, as long as there is one fraudulent transaction out of a thousand, its accuracy will still be very high due to this bias.",
+    "This means that while the model might correctly identify some fraudulent transactions, it may also incorrectly label many legitimate ones as fraudulent, leading to an inflated accuracy figure despite poor performance on important tasks such as detecting real fraud."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 7409,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is the difference between precision and recall?",
+   "answerable": true,
+   "answer": "Precision: Precision is the share of positive predictions that are truly positive. [1] The F1 score is the harmonic mean of precision and recall. [1]\nRecall: Recall is the share of actual positives that the model finds. [1]",
+   "abstained": false,
+   "removed": [
+    "Precision is the proportion of relevant items among the retrieved items, while recall is the proportion of relevant items among all relevant items.",
+    "Precision measures how many of the retrieved items are actually relevant, whereas recall measures how many of the total relevant items were retrieved.",
+    "A high precision indicates fewer irrelevant items are being included in the results, while a high recall indicates more relevant items are being identified."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 15449,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What does the area under the ROC curve mean?",
+   "answerable": true,
+   "answer": "The ROC curve plots the true positive rate against the false positive rate at every threshold, and the area under it equals the probability that a random positive is ranked above a random negative. [1]",
+   "abstained": false,
+   "removed": [
+    "The area under the ROC curve represents the probability that a randomly chosen positive instance will be ranked higher than a randomly chosen negative instance by the classifier."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 2818,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is an example of data leakage?",
+   "answerable": true,
+   "answer": "Data leakage occurs when a model uses information from the test set during its training phase. [1]",
+   "abstained": false,
+   "removed": [
+    "For instance, if a scikit-learn scaler is fit on the entire dataset before being used to transform the training and testing sets separately, this could lead to biased results because the final scale learned by the scaler might have been influenced by unseen data points in the test set."
+   ],
+   "notice": null,
+   "ms": 6106,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How is mean reciprocal rank calculated?",
+   "answerable": true,
+   "answer": "Mean reciprocal rank is calculated as one divided by the position of the first relevant result. [1] This metric evaluates how well ranked results are, rewarding closer placement of more relevant items. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 3121,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Which index should I use for full-text search in Postgres?",
+   "answerable": true,
+   "answer": "The B-tree is the default index type. [1] A GIN index maps each element to the rows that contain it, which suits full-text search, arrays and JSON documents. [1] A multicolumn B-tree index is most effective when the query filters on its leading columns. [3] A covering index includes extra columns so that a query can be answered from the index alone. [3]",
+   "abstained": false,
+   "removed": [
+    "For full-text search in PostgreSQL, you should use a GIN (Generalized Inverted Index) index.",
+    "This type of index is specifically designed for full-text searches and provides efficient retrieval of text-based data."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 4262,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is the default PostgreSQL index?",
+   "answerable": true,
+   "answer": "The B-tree is the default index type. [1] BRIN indexes store the minimum and maximum value for each block range and are tiny, but they help only when the physical order of rows follows the column. [1] An index is a separate structure that lets the database find rows without reading the whole table. [2] Every index speeds up some reads and slows down writes, because it must be updated on each insert. [2]",
+   "abstained": false,
+   "removed": [
+    "The default PostgreSQL index is the B-tree index."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 1710,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why do indexes make inserts slower?",
+   "answerable": true,
+   "answer": "Every index speeds up some reads and slows down writes, because it must be updated on each insert. [1]",
+   "abstained": false,
+   "removed": [
+    "Indexes make inserts slower because an index requires updates whenever new data is added to the table.",
+    "These updates need to be reflected in all the index entries, which increases the time needed to insert new records.",
+    "Additionally, maintaining the integrity of the index during insertions involves updating pointers within the index itself, further slowing down the process."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 5726,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "When is reading the entire table the right plan?",
+   "answerable": true,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 230
+  },
+  {
+   "question": "How many items fit in working memory?",
+   "answerable": true,
+   "answer": "According to the source, working memory can hold approximately seven items. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 1771,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Who discovered the forgetting curve?",
+   "answerable": true,
+   "answer": "Hermann Ebbinghaus tested himself on nonsense syllables in 1885 and found that forgetting is steep in the first hours and then levels off. [1] This pattern is known as the forgetting curve. [1]",
+   "abstained": false,
+   "removed": [
+    "Hermann Ebbinghaus discovered the forgetting curve through his experiments testing himself on nonsense syllables in 1885."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 2394,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Is highlighting a good way to study?",
+   "answerable": true,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 228
+  },
+  {
+   "question": "What study method beats cramming?",
+   "answerable": true,
+   "answer": "Cramming does not beat spaced repetition; rather, spaced repetition spreads review sessions over increasing intervals and produces far better retention than cramming. [1] Additionally, retrieval practice, which involves testing oneself instead of re-reading, strengthens a memory each time it is recalled. [1] Interleaving also enhances the ability to choose the correct approach for solving problems by mixing related topics within one session. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 7598,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    false,
+    true
+   ],
+   "unfaithful": [
+    "Additionally, retrieval practice, which involves testing oneself instead of re-reading, strengthens a memory each time it is recalled."
+   ]
+  },
+  {
+   "question": "How long is one sleep cycle?",
+   "answerable": true,
+   "answer": "A night of sleep consists of four to six cycles of roughly ninety minutes each. [1] Adults need between seven and nine hours a night. [2]",
+   "abstained": false,
+   "removed": [
+    "One sleep cycle typically lasts around 90 minutes."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 4539,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Which stage of sleep helps store facts?",
+   "answerable": true,
+   "answer": "Deep sleep supports the consolidation of facts and events, as the hippocampus replays recent experience to the cortex. [1]",
+   "abstained": false,
+   "removed": [
+    "During deep sleep, specifically during the first half of this stage, the hippocampus replays recent experiences to the cortex, aiding in the consolidation of factual information.",
+    "This process is crucial for memory formation and retention."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 13251,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What builds up in the brain and makes us sleepy?",
+   "answerable": true,
+   "answer": "Adenosine builds up in the brain during waking hours and creates sleep pressure. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 1997,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why should I avoid screens before bed?",
+   "answerable": true,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 207
+  },
+  {
+   "question": "Why does coffee make me feel awake?",
+   "answerable": true,
+   "answer": "This effect lasts for about five hours after consumption, meaning that even if you've had your morning cup, the caffeine from earlier in the day can still contribute to alertness into the evening. [1]",
+   "abstained": false,
+   "removed": [
+    "Coffee makes you feel awake because caffeine blocks adenosine receptors, which counteracts the feeling of tiredness caused by adenosine buildup throughout the day."
+   ],
+   "notice": null,
+   "ms": 5810,
+   "correct": false,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How long does caffeine stay in the body?",
+   "answerable": true,
+   "answer": "Its half-life in healthy adults is about five hours, so an afternoon cup is still partly active at bedtime. [1]",
+   "abstained": false,
+   "removed": [
+    "Caffeine stays in the body for approximately 5 hours after consumption."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 1983,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why does my coffee taste sour?",
+   "answerable": true,
+   "answer": "Your coffee might taste sour if it was under-extracted during brewing. [1]",
+   "abstained": false,
+   "removed": [
+    "This occurs when the water passes through the grounds too quickly, leaving behind some of the acidic compounds dissolved by the heat.",
+    "To improve the flavor, you can increase the extraction time or use a finer grind."
+   ],
+   "notice": null,
+   "ms": 5036,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Which has more caffeine, arabica or robusta?",
+   "answerable": true,
+   "answer": "Robusta contains nearly twice as much caffeine compared to Arabica. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 3962,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Who died in the Apollo launch pad fire?",
+   "answerable": true,
+   "answer": "The programme suffered an early disaster on 27 January 1967, when a cabin fire during a rehearsal killed Gus Grissom, Ed White and Roger Chaffee. [1]",
+   "abstained": false,
+   "removed": [
+    "Gus Grissom, Ed White, and Roger Chaffee died in the Apollo 1 launch pad fire on 27 January 1967."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 33489,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How did the Apollo 13 crew survive?",
+   "answerable": true,
+   "answer": "The Apollo 13 crew survived by using the lunar module Aquarius as a lifeboat. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 4823,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Who wrote the flight software for Apollo?",
+   "answerable": true,
+   "answer": "Margaret Hamilton led the team at MIT that wrote the onboard flight software for the Apollo missions. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 2206,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Who was the last person on the Moon?",
+   "answerable": true,
+   "answer": "Eugene Cernan was the last person to walk on the Moon, leaving the surface in December 1972. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 2917,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why are leaves green?",
+   "answerable": true,
+   "answer": "This results in the characteristic color we perceive as green. [1]",
+   "abstained": false,
+   "removed": [
+    "Leaves appear green because chlorophyll, which is responsible for absorbing most of the visible light spectrum, including red and blue wavelengths, reflects green light back to our eyes."
+   ],
+   "notice": null,
+   "ms": 4099,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Where does the oxygen we breathe come from in photosynthesis?",
+   "answerable": true,
+   "answer": "In photosynthesis, oxygen comes from the splitting of water molecules by the absorbed light energy. [1][2]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 2197,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How do cacti save water?",
+   "answerable": true,
+   "answer": "CAM plants such as cacti open their stomata at night to save water. [1]",
+   "abstained": false,
+   "removed": [
+    "CAM plants, including cacti, conserve water by opening their stomata at night when temperatures are cooler and humidity is higher, allowing for more efficient CO2 absorption without excessive transpiration during the day."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 3914,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Who is in charge of Project Lighthouse?",
+   "answerable": true,
+   "answer": "Priya Raman leads the project. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 1290,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Why did we choose pgvector over a dedicated vector store?",
+   "answerable": true,
+   "answer": "We will use PostgreSQL with the pgvector extension instead of a separate vector database, because the operations team already runs PostgreSQL. [1]",
+   "abstained": false,
+   "removed": [
+    "We chose pgvector over a dedicated vector store because the operations team already runs PostgreSQL, making it convenient for us to integrate vectorization within our existing infrastructure without needing additional setup or maintenance costs associated with setting up a separate vector database service."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 4000,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is blocking single sign-on?",
+   "answerable": true,
+   "answer": "Single sign-on is blocked by the lack of readiness from the security team, which requires at least March for commencement. [1]",
+   "abstained": false,
+   "removed": [],
+   "notice": null,
+   "ms": 2203,
+   "correct": true,
+   "cites_right_source": true,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is the batch size used to train GPT-4?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 248
+  },
+  {
+   "question": "Who invented the B-tree?",
+   "answerable": false,
+   "answer": "The B-tree is the default index type. [1]",
+   "abstained": false,
+   "removed": [
+    "The B-tree was invented by Edgar F. Codd, an American computer scientist who developed the concept while working at IBM in 1960s."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 3200,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How much did the Apollo programme cost?",
+   "answerable": false,
+   "answer": "The crew brought back 21.5 kilograms of lunar material. [1]",
+   "abstained": false,
+   "removed": [
+    "The Apollo programme is estimated to have cost approximately $25 billion USD in today's dollars.",
+    "This figure includes costs for spacecraft development, astronaut training, launch vehicles, and operations throughout the program from 1961 to 1972."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 4767,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is the budget of Project Lighthouse?",
+   "answerable": false,
+   "answer": "The aim is to cut the time support staff spend searching for answers by 30 percent before the end of the third quarter. [1]",
+   "abstained": false,
+   "removed": [
+    "There is no information provided about the budget of Project Lighthouse in the given sources."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 2186,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "Which country drinks the most coffee?",
+   "answerable": false,
+   "answer": "Arabica accounts for most of the world's coffee and is prized for its acidity and aroma. [1]",
+   "abstained": false,
+   "removed": [
+    "Insufficient information provided to determine which country drinks the most coffee based solely on the given sources.",
+    "The sources discuss different aspects of coffee but do not provide comparative statistics by country."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 3230,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "How many hours do newborn babies sleep?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing. The closest material is in Sleep and Its Functions.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 3161
+  },
+  {
+   "question": "What is the boiling point of ethanol?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 5694
+  },
+  {
+   "question": "Who won the 1998 World Cup?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 968
+  },
+  {
+   "question": "How does batch normalisation work?",
+   "answerable": false,
+   "answer": "L2 regularisation adds the sum of squared weights to the loss and pushes weights towards small values. [1] L1 regularisation adds the sum of absolute weights and drives many of them to exactly zero, which makes it useful for feature selection. [1] The strength of either penalty is a hyperparameter chosen on validation data. [1]",
+   "abstained": false,
+   "removed": [
+    "Batch Normalization normalizes the activations of each layer by subtracting the mean and dividing by the standard deviation within the same mini-batch.",
+    "This helps stabilize training and improve convergence speed.",
+    "It works by scaling and shifting the activations to have approximately unit variance and mean 0 across all layers.",
+    "This normalization step can help reduce internal covariate shift and accelerate learning during training."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 162781,
+   "faithful": [
+    true,
+    true,
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What is the phone number of Priya Raman?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing. The closest material is in Project Lighthouse: Kick-off Notes.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 4899
+  },
+  {
+   "question": "How do I create a hash index in MySQL?",
+   "answerable": false,
+   "answer": "A hash index supports only equality comparisons. [1]",
+   "abstained": false,
+   "removed": [
+    "To create a hash index in MySQL, you use the `CREATE INDEX` statement with the `HASH` keyword followed by the name of the index and the columns you want to include.",
+    "CREATE INDEX idx_name ON table_name(column1, column2);",
+    "This creates an index that uses hashing to quickly locate rows based on the values of the specified columns.",
+    "However, note that hash indexes are limited to single-column indices and cannot handle composite key operations efficiently."
+   ],
+   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
+   "ms": 158999,
+   "faithful": [
+    true
+   ],
+   "unfaithful": []
+  },
+  {
+   "question": "What was the name of the Apollo 12 commander?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing. The closest material is in The Apollo Programme.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 240
+  },
+  {
+   "question": "What is the chemical formula of chlorophyll?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 240
+  },
+  {
+   "question": "How do I cook risotto?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 236
+  },
+  {
+   "question": "What causes sleep apnoea?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 205
+  },
+  {
+   "question": "What is the capital of Mongolia?",
+   "answerable": false,
+   "answer": "Nothing you have saved answers this, so I would only be guessing.",
+   "abstained": true,
+   "removed": [],
+   "notice": null,
+   "ms": 225
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{
+ "answerable": [
+  {
+   "question": "What does backpropagation compute?",
+   "category": "direct",
+   "spans": [
+    "Backpropagation applies the chain rule"
+   ],
+   "must": [
+    [
+     "gradient"
+    ]
+   ]
+  },
+  {
+   "question": "Why do the first layers of a deep sigmoid network learn so slowly?",
+   "category": "paraphrase",
+   "spans": [
+    "gradients shrink as they travel backwards"
+   ],
+   "must": [
+    [
+     "shrink",
+     "vanishing"
+    ]
+   ]
+  },
+  {
+   "question": "Which activation function helps with vanishing gradients?",
+   "category": "direct",
+   "spans": [
+    "The rectified linear unit (ReLU) eases it"
+   ],
+   "must": [
+    [
+     "ReLU",
+     "rectified"
+    ]
+   ]
+  },
+  {
+   "question": "What happens if a network has no non-linearity?",
+   "category": "paraphrase",
+   "spans": [
+    "collapses into a single linear transformation"
+   ],
+   "must": [
+    [
+     "linear"
+    ]
+   ]
+  },
+  {
+   "question": "How should weights be initialised for ReLU?",
+   "category": "direct",
+   "spans": [
+    "He initialisation scales"
+   ],
+   "must": [
+    [
+     "He initialisation"
+    ]
+   ]
+  },
+  {
+   "question": "How can I tell that a model is overfitting?",
+   "category": "paraphrase",
+   "spans": [
+    "training loss that keeps falling while the validation loss starts to rise"
+   ],
+   "must": [
+    [
+     "validation loss"
+    ]
+   ]
+  },
+  {
+   "question": "Which penalty is useful for choosing features?",
+   "category": "paraphrase",
+   "spans": [
+    "L1 regularisation adds the sum of absolute weights"
+   ],
+   "must": [
+    [
+     "L1"
+    ]
+   ]
+  },
+  {
+   "question": "Is dropout used when making predictions?",
+   "category": "direct",
+   "spans": [
+    "Dropout is disabled at prediction time"
+   ],
+   "must": [
+    [
+     "disabled"
+    ]
+   ]
+  },
+  {
+   "question": "When does early stopping end training?",
+   "category": "direct",
+   "spans": [
+    "Early stopping ends training once"
+   ],
+   "must": [
+    [
+     "not improved"
+    ]
+   ]
+  },
+  {
+   "question": "What is the difference between L1 and L2 regularisation?",
+   "category": "comparison",
+   "spans": [
+    "L2 regularisation adds the sum of squared weights",
+    "L1 regularisation adds the sum of absolute weights"
+   ],
+   "must": [
+    [
+     "squared"
+    ],
+    [
+     "absolute"
+    ]
+   ]
+  },
+  {
+   "question": "What goes wrong when the step size is too large in gradient descent?",
+   "category": "paraphrase",
+   "spans": [
+    "If the learning rate is too high"
+   ],
+   "must": [
+    [
+     "oscillates",
+     "diverges"
+    ]
+   ]
+  },
+  {
+   "question": "Who published the Adam optimiser and when?",
+   "category": "entity",
+   "spans": [
+    "Diederik Kingma and Jimmy Ba published Adam in 2014"
+   ],
+   "must": [
+    [
+     "Kingma"
+    ],
+    [
+     "2014"
+    ]
+   ]
+  },
+  {
+   "question": "What does momentum do?",
+   "category": "direct",
+   "spans": [
+    "Momentum accumulates a moving average of past gradients"
+   ],
+   "must": [
+    [
+     "moving average"
+    ]
+   ]
+  },
+  {
+   "question": "Why use a warm-up schedule?",
+   "category": "direct",
+   "spans": [
+    "A warm-up schedule raises the learning rate gradually"
+   ],
+   "must": [
+    [
+     "stabilises"
+    ]
+   ]
+  },
+  {
+   "question": "When was the transformer introduced?",
+   "category": "entity",
+   "spans": [
+    "The transformer was introduced in 2017"
+   ],
+   "must": [
+    [
+     "2017"
+    ]
+   ]
+  },
+  {
+   "question": "Why is the attention score divided by the square root of the key dimension?",
+   "category": "direct",
+   "spans": [
+    "The division keeps the softmax out of regions"
+   ],
+   "must": [
+    [
+     "gradient is tiny"
+    ]
+   ]
+  },
+  {
+   "question": "Why are long documents expensive for transformers?",
+   "category": "paraphrase",
+   "spans": [
+    "The cost of self-attention grows with the square"
+   ],
+   "must": [
+    [
+     "square"
+    ]
+   ]
+  },
+  {
+   "question": "What is the difference between BERT and GPT?",
+   "category": "comparison",
+   "spans": [
+    "BERT is an encoder-only model"
+   ],
+   "must": [
+    [
+     "encoder-only"
+    ],
+    [
+     "decoder-only"
+    ]
+   ]
+  },
+  {
+   "question": "How do transformers know the order of words?",
+   "category": "paraphrase",
+   "spans": [
+    "positional encodings are added"
+   ],
+   "must": [
+    [
+     "positional encodings"
+    ]
+   ]
+  },
+  {
+   "question": "Why is accuracy misleading for fraud detection?",
+   "category": "paraphrase",
+   "spans": [
+    "It misleads when classes are imbalanced"
+   ],
+   "must": [
+    [
+     "imbalanced"
+    ]
+   ]
+  },
+  {
+   "question": "What is the difference between precision and recall?",
+   "category": "comparison",
+   "spans": [
+    "Precision is the share of positive predictions"
+   ],
+   "must": [
+    [
+     "positive predictions"
+    ],
+    [
+     "actual positives"
+    ]
+   ]
+  },
+  {
+   "question": "What does the area under the ROC curve mean?",
+   "category": "direct",
+   "spans": [
+    "the area under it equals the probability"
+   ],
+   "must": [
+    [
+     "probability"
+    ]
+   ]
+  },
+  {
+   "question": "What is an example of data leakage?",
+   "category": "direct",
+   "spans": [
+    "Data leakage occurs when"
+   ],
+   "must": [
+    [
+     "scaler",
+     "test set"
+    ]
+   ]
+  },
+  {
+   "question": "How is mean reciprocal rank calculated?",
+   "category": "direct",
+   "spans": [
+    "Mean reciprocal rank averages one divided by"
+   ],
+   "must": [
+    [
+     "first relevant"
+    ]
+   ]
+  },
+  {
+   "question": "Which index should I use for full-text search in Postgres?",
+   "category": "paraphrase",
+   "spans": [
+    "A GIN index maps each element"
+   ],
+   "must": [
+    [
+     "GIN"
+    ]
+   ]
+  },
+  {
+   "question": "What is the default PostgreSQL index?",
+   "category": "direct",
+   "spans": [
+    "The B-tree is the default index type"
+   ],
+   "must": [
+    [
+     "B-tree"
+    ]
+   ]
+  },
+  {
+   "question": "Why do indexes make inserts slower?",
+   "category": "direct",
+   "spans": [
+    "slows down writes, because it must be updated"
+   ],
+   "must": [
+    [
+     "updated"
+    ]
+   ]
+  },
+  {
+   "question": "When is reading the entire table the right plan?",
+   "category": "paraphrase",
+   "spans": [
+    "A sequential scan is not always a mistake"
+   ],
+   "must": [
+    [
+     "small tables"
+    ]
+   ]
+  },
+  {
+   "question": "How many items fit in working memory?",
+   "category": "direct",
+   "spans": [
+    "its capacity is about seven items"
+   ],
+   "must": [
+    [
+     "seven",
+     "four"
+    ]
+   ]
+  },
+  {
+   "question": "Who discovered the forgetting curve?",
+   "category": "entity",
+   "spans": [
+    "Hermann Ebbinghaus tested himself"
+   ],
+   "must": [
+    [
+     "Ebbinghaus"
+    ]
+   ]
+  },
+  {
+   "question": "Is highlighting a good way to study?",
+   "category": "paraphrase",
+   "spans": [
+    "Re-reading and highlighting feel productive"
+   ],
+   "must": [
+    [
+     "familiar"
+    ]
+   ]
+  },
+  {
+   "question": "What study method beats cramming?",
+   "category": "paraphrase",
+   "spans": [
+    "Spaced repetition spreads review sessions"
+   ],
+   "must": [
+    [
+     "Spaced repetition"
+    ]
+   ]
+  },
+  {
+   "question": "How long is one sleep cycle?",
+   "category": "direct",
+   "spans": [
+    "cycles of roughly ninety minutes"
+   ],
+   "must": [
+    [
+     "ninety minutes"
+    ]
+   ]
+  },
+  {
+   "question": "Which stage of sleep helps store facts?",
+   "category": "paraphrase",
+   "spans": [
+    "Deep sleep supports the consolidation"
+   ],
+   "must": [
+    [
+     "Deep sleep"
+    ]
+   ]
+  },
+  {
+   "question": "What builds up in the brain and makes us sleepy?",
+   "category": "paraphrase",
+   "spans": [
+    "Adenosine builds up in the brain"
+   ],
+   "must": [
+    [
+     "Adenosine"
+    ]
+   ]
+  },
+  {
+   "question": "Why should I avoid screens before bed?",
+   "category": "paraphrase",
+   "spans": [
+    "Bright screens in the late evening delay melatonin"
+   ],
+   "must": [
+    [
+     "melatonin"
+    ]
+   ]
+  },
+  {
+   "question": "Why does coffee make me feel awake?",
+   "category": "paraphrase",
+   "spans": [
+    "Caffeine blocks adenosine receptors"
+   ],
+   "must": [
+    [
+     "adenosine"
+    ]
+   ]
+  },
+  {
+   "question": "How long does caffeine stay in the body?",
+   "category": "direct",
+   "spans": [
+    "Its half-life in healthy adults is about five hours"
+   ],
+   "must": [
+    [
+     "five hours"
+    ]
+   ]
+  },
+  {
+   "question": "Why does my coffee taste sour?",
+   "category": "paraphrase",
+   "spans": [
+    "Under-extracted coffee tastes sour"
+   ],
+   "must": [
+    [
+     "Under-extracted"
+    ]
+   ]
+  },
+  {
+   "question": "Which has more caffeine, arabica or robusta?",
+   "category": "comparison",
+   "spans": [
+    "Robusta contains nearly twice as much caffeine"
+   ],
+   "must": [
+    [
+     "Robusta"
+    ]
+   ]
+  },
+  {
+   "question": "Who died in the Apollo launch pad fire?",
+   "category": "entity",
+   "spans": [
+    "killed Gus Grissom, Ed White and Roger Chaffee"
+   ],
+   "must": [
+    [
+     "Grissom"
+    ]
+   ]
+  },
+  {
+   "question": "How did the Apollo 13 crew survive?",
+   "category": "paraphrase",
+   "spans": [
+    "used the lunar module Aquarius as a lifeboat"
+   ],
+   "must": [
+    [
+     "Aquarius"
+    ]
+   ]
+  },
+  {
+   "question": "Who wrote the flight software for Apollo?",
+   "category": "entity",
+   "spans": [
+    "Margaret Hamilton led the team at MIT"
+   ],
+   "must": [
+    [
+     "Hamilton"
+    ]
+   ]
+  },
+  {
+   "question": "Who was the last person on the Moon?",
+   "category": "entity",
+   "spans": [
+    "Eugene Cernan was the last to leave"
+   ],
+   "must": [
+    [
+     "Cernan"
+    ]
+   ]
+  },
+  {
+   "question": "Why are leaves green?",
+   "category": "direct",
+   "spans": [
+    "Chlorophyll absorbs mostly red and blue light"
+   ],
+   "must": [
+    [
+     "green"
+    ]
+   ]
+  },
+  {
+   "question": "Where does the oxygen we breathe come from in photosynthesis?",
+   "category": "paraphrase",
+   "spans": [
+    "The absorbed energy splits water molecules"
+   ],
+   "must": [
+    [
+     "water"
+    ]
+   ]
+  },
+  {
+   "question": "How do cacti save water?",
+   "category": "paraphrase",
+   "spans": [
+    "CAM plants such as cacti open their stomata at night"
+   ],
+   "must": [
+    [
+     "night"
+    ]
+   ]
+  },
+  {
+   "question": "Who is in charge of Project Lighthouse?",
+   "category": "paraphrase",
+   "spans": [
+    "Priya Raman leads the project"
+   ],
+   "must": [
+    [
+     "Priya Raman"
+    ]
+   ]
+  },
+  {
+   "question": "Why did we choose pgvector over a dedicated vector store?",
+   "category": "paraphrase",
+   "spans": [
+    "We will use PostgreSQL with the pgvector extension"
+   ],
+   "must": [
+    [
+     "operations team"
+    ]
+   ]
+  },
+  {
+   "question": "What is blocking single sign-on?",
+   "category": "paraphrase",
+   "spans": [
+    "The single sign-on integration depends on the security team"
+   ],
+   "must": [
+    [
+     "security team"
+    ]
+   ]
+  }
+ ],
+ "unanswerable": [
+  "What is the batch size used to train GPT-4?",
+  "Who invented the B-tree?",
+  "How much did the Apollo programme cost?",
+  "What is the budget of Project Lighthouse?",
+  "Which country drinks the most coffee?",
+  "How many hours do newborn babies sleep?",
+  "What is the boiling point of ethanol?",
+  "Who won the 1998 World Cup?",
+  "How does batch normalisation work?",
+  "What is the phone number of Priya Raman?",
+  "How do I create a hash index in MySQL?",
+  "What was the name of the Apollo 12 commander?",
+  "What is the chemical formula of chlorophyll?",
+  "How do I cook risotto?",
+  "What causes sleep apnoea?",
+  "What is the capital of Mongolia?"
+ ],
+ "contradiction_pairs": [
+  {
+   "a": "The perceptron was introduced in 1958.",
+   "b": "The perceptron was introduced in 1962.",
+   "contradicts": true
+  },
+  {
+   "a": "Caffeine has a half-life of about five hours.",
+   "b": "The half-life of caffeine is about nine hours.",
+   "contradicts": true
+  },
+  {
+   "a": "Dropout is disabled at prediction time.",
+   "b": "Dropout stays active at prediction time.",
+   "contradicts": true
+  },
+  {
+   "a": "Robusta contains more caffeine than arabica.",
+   "b": "Arabica contains more caffeine than robusta.",
+   "contradicts": true
+  },
+  {
+   "a": "Adults need between seven and nine hours of sleep.",
+   "b": "Adults need only five hours of sleep.",
+   "contradicts": true
+  },
+  {
+   "a": "The transformer was introduced in 2017.",
+   "b": "The transformer was first published in 2015.",
+   "contradicts": true
+  },
+  {
+   "a": "The Saturn V rocket stood 111 metres tall.",
+   "b": "The Saturn V rocket stood 98 metres tall.",
+   "contradicts": true
+  },
+  {
+   "a": "Margaret Hamilton led the software team.",
+   "b": "Margaret Hamilton never led the software team.",
+   "contradicts": true
+  },
+  {
+   "a": "Working memory holds about seven items.",
+   "b": "Working memory holds only about four items.",
+   "contradicts": true
+  },
+  {
+   "a": "The B-tree index supports range queries.",
+   "b": "The B-tree index does not support range queries.",
+   "contradicts": true
+  },
+  {
+   "a": "Priya Raman leads the project.",
+   "b": "The project is led by Tomas Berg.",
+   "contradicts": true
+  },
+  {
+   "a": "The first release covers English articles only.",
+   "b": "The first release covers English and German articles.",
+   "contradicts": true
+  },
+  {
+   "a": "Re-reading is an effective way to learn.",
+   "b": "Re-reading is an ineffective way to learn.",
+   "contradicts": true
+  },
+  {
+   "a": "Deep sleep dominates the first half of the night.",
+   "b": "Deep sleep occurs mainly in the second half of the night.",
+   "contradicts": true
+  },
+  {
+   "a": "Accuracy is reliable for imbalanced classes.",
+   "b": "Accuracy is misleading for imbalanced classes.",
+   "contradicts": true
+  },
+  {
+   "a": "Rubisco is the most abundant protein on Earth.",
+   "b": "Rubisco is a rare protein.",
+   "contradicts": true
+  },
+  {
+   "a": "The perceptron was introduced in 1958.",
+   "b": "Frank Rosenblatt introduced the perceptron.",
+   "contradicts": false
+  },
+  {
+   "a": "Dropout reduces overfitting.",
+   "b": "Early stopping reduces overfitting.",
+   "contradicts": false
+  },
+  {
+   "a": "Precision is the share of positive predictions that are correct.",
+   "b": "Recall is the share of actual positives that are found.",
+   "contradicts": false
+  },
+  {
+   "a": "BERT is an encoder-only model.",
+   "b": "GPT is a decoder-only model.",
+   "contradicts": false
+  },
+  {
+   "a": "L1 regularisation adds absolute weights to the loss.",
+   "b": "L2 regularisation adds squared weights to the loss.",
+   "contradicts": false
+  },
+  {
+   "a": "Apollo 11 landed in July 1969.",
+   "b": "Apollo 17 landed in December 1972.",
+   "contradicts": false
+  },
+  {
+   "a": "Caffeine blocks adenosine receptors.",
+   "b": "Adenosine builds up during waking hours.",
+   "contradicts": false
+  },
+  {
+   "a": "Deep sleep supports the consolidation of facts.",
+   "b": "REM sleep is linked to emotional processing.",
+   "contradicts": false
+  },
+  {
+   "a": "Light roasts keep more of the bean's flavour.",
+   "b": "Dark roasts taste mainly of the roasting.",
+   "contradicts": false
+  },
+  {
+   "a": "The hippocampus forms new memories.",
+   "b": "The hippocampus replays recent experience during sleep.",
+   "contradicts": false
+  },
+  {
+   "a": "Adam combines momentum with adaptive learning rates.",
+   "b": "Adam was published in 2014.",
+   "contradicts": false
+  },
+  {
+   "a": "A hash index supports only equality comparisons.",
+   "b": "A B-tree index supports range queries.",
+   "contradicts": false
+  },
+  {
+   "a": "Priya Raman leads the project.",
+   "b": "Tomas Berg owns the data pipeline.",
+   "contradicts": false
+  },
+  {
+   "a": "Neil Armstrong walked on the Moon.",
+   "b": "Michael Collins stayed in orbit.",
+   "contradicts": false
+  },
+  {
+   "a": "Overfitting shows as a rising validation loss.",
+   "b": "Underfitting shows as high training and validation errors.",
+   "contradicts": false
+  },
+  {
+   "a": "Arabica is prized for its aroma.",
+   "b": "Arabica accounts for most of the world's coffee.",
+   "contradicts": false
+  }
+ ],
+ "contradiction_pairs_held_out": [
+  {
+   "a": "Photosynthesis releases oxygen.",
+   "b": "Photosynthesis does not release oxygen.",
+   "contradicts": true
+  },
+  {
+   "a": "Espresso is brewed at about nine bars of pressure.",
+   "b": "Espresso is brewed at about four bars of pressure.",
+   "contradicts": true
+  },
+  {
+   "a": "The first Lighthouse release launches in March.",
+   "b": "The first Lighthouse release launches in September.",
+   "contradicts": true
+  },
+  {
+   "a": "Spaced repetition improves retention.",
+   "b": "Spaced repetition harms retention.",
+   "contradicts": true
+  },
+  {
+   "a": "Melatonin is released in the evening.",
+   "b": "Melatonin is released in the morning.",
+   "contradicts": true
+  },
+  {
+   "a": "Eugene Cernan was the last person on the Moon.",
+   "b": "Harrison Schmitt was the last person on the Moon.",
+   "contradicts": true
+  },
+  {
+   "a": "The GIN index is suited to full-text search.",
+   "b": "The GIN index is unsuitable for full-text search.",
+   "contradicts": true
+  },
+  {
+   "a": "Batch gradient descent uses the whole training set.",
+   "b": "Batch gradient descent uses a single example.",
+   "contradicts": true
+  },
+  {
+   "a": "The project will use PostgreSQL.",
+   "b": "The project will use MongoDB instead of PostgreSQL.",
+   "contradicts": true
+  },
+  {
+   "a": "Chlorophyll reflects green light.",
+   "b": "Chlorophyll absorbs green light most strongly.",
+   "contradicts": true
+  },
+  {
+   "a": "The meeting lasted two hours.",
+   "b": "The meeting lasted forty minutes.",
+   "contradicts": true
+  },
+  {
+   "a": "The Calvin cycle needs light directly.",
+   "b": "The Calvin cycle does not need light directly.",
+   "contradicts": true
+  },
+  {
+   "a": "C4 plants suit hot climates.",
+   "b": "CAM plants open their stomata at night.",
+   "contradicts": false
+  },
+  {
+   "a": "Working memory holds information for seconds.",
+   "b": "Long-term memory holds information for years.",
+   "contradicts": false
+  },
+  {
+   "a": "Apollo 13 returned safely.",
+   "b": "Apollo 11 landed on the Moon.",
+   "contradicts": false
+  },
+  {
+   "a": "Precision rises with the threshold.",
+   "b": "Recall falls with the threshold.",
+   "contradicts": false
+  },
+  {
+   "a": "Espresso is brewed under pressure.",
+   "b": "Filter coffee is brewed without pressure.",
+   "contradicts": false
+  },
+  {
+   "a": "The transformer replaced recurrence with attention.",
+   "b": "The transformer adds positional encodings.",
+   "contradicts": false
+  },
+  {
+   "a": "Batch gradient descent uses all examples.",
+   "b": "Stochastic gradient descent uses one example.",
+   "contradicts": false
+  },
+  {
+   "a": "English articles come first.",
+   "b": "German articles come later.",
+   "contradicts": false
+  },
+  {
+   "a": "Melatonin is released in the evening.",
+   "b": "Adenosine builds up during the day.",
+   "contradicts": false
+  },
+  {
+   "a": "The Saturn V launched every crewed lunar mission.",
+   "b": "The Saturn V stood 111 metres tall.",
+   "contradicts": false
+  },
+  {
+   "a": "Momentum speeds up training.",
+   "b": "A low learning rate slows down training.",
+   "contradicts": false
+  },
+  {
+   "a": "Rubisco catalyses the first step.",
+   "b": "Rubisco is an abundant protein.",
+   "contradicts": false
+  }
+ ]
+}

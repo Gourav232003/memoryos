@@ -1,0 +1,122 @@
+{
+ "threshold": 0.8,
+ "details": {
+  "development, xsmall": [
+   {
+    "a": "Adults need between seven and nine hours of sleep.",
+    "b": "Adults need only five hours of sleep.",
+    "contradicts": true,
+    "score": 0.678,
+    "same subject": true
+   },
+   {
+    "a": "Priya Raman leads the project.",
+    "b": "The project is led by Tomas Berg.",
+    "contradicts": true,
+    "score": 0.999,
+    "same subject": false
+   }
+  ],
+  "development, small": [
+   {
+    "a": "Adults need between seven and nine hours of sleep.",
+    "b": "Adults need only five hours of sleep.",
+    "contradicts": true,
+    "score": 0.797,
+    "same subject": true
+   },
+   {
+    "a": "Priya Raman leads the project.",
+    "b": "The project is led by Tomas Berg.",
+    "contradicts": true,
+    "score": 1.0,
+    "same subject": false
+   }
+  ],
+  "held out, xsmall": [
+   {
+    "a": "Eugene Cernan was the last person on the Moon.",
+    "b": "Harrison Schmitt was the last person on the Moon.",
+    "contradicts": true,
+    "score": 0.998,
+    "same subject": false
+   },
+   {
+    "a": "Chlorophyll reflects green light.",
+    "b": "Chlorophyll absorbs green light most strongly.",
+    "contradicts": true,
+    "score": 0.004,
+    "same subject": true
+   },
+   {
+    "a": "The meeting lasted two hours.",
+    "b": "The meeting lasted forty minutes.",
+    "contradicts": true,
+    "score": 0.641,
+    "same subject": true
+   }
+  ],
+  "held out, small": [
+   {
+    "a": "Eugene Cernan was the last person on the Moon.",
+    "b": "Harrison Schmitt was the last person on the Moon.",
+    "contradicts": true,
+    "score": 0.998,
+    "same subject": false
+   },
+   {
+    "a": "Chlorophyll reflects green light.",
+    "b": "Chlorophyll absorbs green light most strongly.",
+    "contradicts": true,
+    "score": 0.129,
+    "same subject": true
+   }
+  ]
+ },
+ "development": {
+  "pairs": 32,
+  "xsmall, NLI only": {
+   "precision": 0.7143,
+   "recall": 0.9375,
+   "F1": 0.8108
+  },
+  "xsmall, NLI + subject check": {
+   "precision": 1.0,
+   "recall": 0.875,
+   "F1": 0.9333
+  },
+  "small, NLI only": {
+   "precision": 0.6818,
+   "recall": 0.9375,
+   "F1": 0.7895
+  },
+  "small, NLI + subject check": {
+   "precision": 1.0,
+   "recall": 0.875,
+   "F1": 0.9333
+  }
+ },
+ "held out": {
+  "pairs": 24,
+  "xsmall, NLI only": {
+   "precision": 0.625,
+   "recall": 0.8333,
+   "F1": 0.7143
+  },
+  "xsmall, NLI + subject check": {
+   "precision": 1.0,
+   "recall": 0.75,
+   "F1": 0.8571
+  },
+  "small, NLI only": {
+   "precision": 0.6471,
+   "recall": 0.9167,
+   "F1": 0.7586
+  },
+  "small, NLI + subject check": {
+   "precision": 1.0,
+   "recall": 0.8333,
+   "F1": 0.9091
+  }
+ }
+}

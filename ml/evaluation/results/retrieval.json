@@ -1,0 +1,103 @@
+{
+ "chunks": 40,
+ "queries": 50,
+ "strategies": {
+  "BM25": {
+   "P@1": 0.86,
+   "P@3": 0.3267,
+   "R@3": 0.98,
+   "R@10": 1.0,
+   "MRR": 0.9173,
+   "nDCG@10": 0.9382,
+   "MRR paraphrase": 0.8855,
+   "MRR held out": 0.8867,
+   "p50 ms": 7.1,
+   "p95 ms": 10.4
+  },
+  "Vector": {
+   "P@1": 0.88,
+   "P@3": 0.3333,
+   "R@3": 1.0,
+   "R@10": 1.0,
+   "MRR": 0.9367,
+   "nDCG@10": 0.9531,
+   "MRR paraphrase": 0.9348,
+   "MRR held out": 0.8933,
+   "p50 ms": 4.5,
+   "p95 ms": 4.7
+  },
+  "Hybrid (RRF)": {
+   "P@1": 0.9,
+   "P@3": 0.3333,
+   "R@3": 1.0,
+   "R@10": 1.0,
+   "MRR": 0.95,
+   "nDCG@10": 0.9631,
+   "MRR paraphrase": 0.9565,
+   "MRR held out": 0.92,
+   "p50 ms": 5.5,
+   "p95 ms": 5.7
+  },
+  "Hybrid + reranker": {
+   "P@1": 0.96,
+   "P@3": 0.3333,
+   "R@3": 1.0,
+   "R@10": 1.0,
+   "MRR": 0.98,
+   "nDCG@10": 0.9852,
+   "MRR paraphrase": 0.9565,
+   "MRR held out": 0.96,
+   "p50 ms": 210.9,
+   "p95 ms": 231.2
+  }
+ },
+ "abstention thresholds": [
+  {
+   "threshold": 0.02,
+   "answerable kept": 0.92,
+   "unanswerable stopped": 0.4375
+  },
+  {
+   "threshold": 0.05,
+   "answerable kept": 0.92,
+   "unanswerable stopped": 0.625
+  },
+  {
+   "threshold": 0.1,
+   "answerable kept": 0.92,
+   "unanswerable stopped": 0.625
+  },
+  {
+   "threshold": 0.2,
+   "answerable kept": 0.88,
+   "unanswerable stopped": 0.75
+  },
+  {
+   "threshold": 0.3,
+   "answerable kept": 0.86,
+   "unanswerable stopped": 0.75
+  },
+  {
+   "threshold": 0.5,
+   "answerable kept": 0.82,
+   "unanswerable stopped": 0.8125
+  },
+  {
+   "threshold": 0.7,
+   "answerable kept": 0.82,
+   "unanswerable stopped": 0.9375
+  }
+ ],
+ "details": {
+  "not first with reranker": [
+   {
+    "question": "When is reading the entire table the right plan?",
+    "rank": 2
+   },
+   {
+    "question": "Where does the oxygen we breathe come from in photosynthesis?",
+    "rank": 2
+   }
+  ]
+ }
+}
