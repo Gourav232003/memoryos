@@ -1,0 +1,62 @@
+# docker compose up --build, then open http://localhost:8080
+x-backend: &backend
+  build: { context: ., dockerfile: backend/Dockerfile }
+  image: memoryos-backend
+  restart: unless-stopped
+  env_file: .env
+  environment: &backend-env
+    DATABASE_URL: postgresql+psycopg://memoryos:${POSTGRES_PASSWORD:-memoryos}@db:5432/memoryos
+    REDIS_URL: redis://redis:6379/0
+    JOB_BACKEND: rq
+    TRUST_PROXY: "true"
+    # Browsers refuse secure cookies over plain HTTP except on localhost. Set to production behind TLS.
+    ENVIRONMENT: ${ENVIRONMENT:-development}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: memoryos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-memoryos}
+      POSTGRES_DB: memoryos
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U memoryos]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes: [redis:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      retries: 20
+
+  api:
+    <<: *backend
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *backend
+    command: python -m app.worker
+    healthcheck: { disable: true }
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    image: memoryos-web
+    restart: unless-stopped
+    ports: ["${PORT:-8080}:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  db:
+  redis:

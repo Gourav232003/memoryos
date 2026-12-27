@@ -1,0 +1,27 @@
+# Render blueprint: API with its worker threads, and Postgres with pgvector.
+# The models need about 2 GB of memory, so the free and starter plans are too small.
+services:
+  - type: web
+    name: memoryos-api
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: memoryos-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - { key: ENVIRONMENT, value: production }
+      - { key: JOB_BACKEND, value: thread }
+      - { key: LLM_PROVIDER, value: extractive }
+      # Optional. Enter these in the dashboard, never here.
+      - { key: REDIS_URL, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: ANTHROPIC_MODEL, sync: false }
+
+databases:
+  - name: memoryos-db
+    plan: basic-256mb
+    postgresMajorVersion: "16"
