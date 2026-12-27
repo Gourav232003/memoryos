@@ -136,15 +136,64 @@ HELD_OUT = [
     ("Rubisco catalyses the first step.", "Rubisco is an abundant protein.", False),
 ]  # fmt: skip
 
+# Written after the rule that warns about unmentioned words was fixed, and only scored.
+U_HELD_OUT = [
+    "How long did it take to write the Adam paper?",
+    "What salary does Tomas Berg earn?",
+    "Which vitamin improves deep sleep?",
+    "How many parameters does BERT have?",
+    "What colour is a coffee flower?",
+    "Which astronaut was born in Ohio?",
+    "What is the licence of pgvector?",
+    "How do cacti store carbon dioxide at night?",
+    "Which university first taught gradient descent?",
+    "What temperature should milk be for a cappuccino?",
+    "Who was the first patient studied for memory loss?",
+    "What hardware is needed to train a transformer?",
+]
+
+# "Find all documents about X": every document a reader would file under the topic, by file name.
+# The thresholds were set on LISTING; LISTING_HELD_OUT was only scored.
+LISTING = {
+    "deep learning": ["neural-networks", "gradient-descent", "regularisation", "transformers"],
+    "machine learning": ["neural-networks", "gradient-descent", "regularisation", "transformers", "evaluation-metrics"],
+    "neuroscience": ["human-memory", "sleep"],
+    "biology": ["photosynthesis", "human-memory", "sleep"],
+    "space exploration": ["apollo"],
+    "overfitting": ["regularisation"],
+    "cooking": [],
+    "finance": [],
+    "music": [],
+}  # fmt: skip
+LISTING_HELD_OUT = {
+    "optimisation algorithms": ["gradient-descent"],
+    "natural language processing": ["transformers"],
+    "plants": ["photosynthesis"],
+    "the brain": ["human-memory", "sleep"],
+    "SQL performance": ["database-indexes"],
+    "drinks": ["coffee"],
+    "NASA": ["apollo"],
+    "search engines": ["evaluation-metrics", "project-lighthouse"],
+    "studying effectively": ["human-memory"],
+    "football": [],
+    "tax law": [],
+    "painting": [],
+}
+
 
 def main() -> None:
     corpus = {p.stem: p.read_text() for p in sorted((HERE / "corpus").glob("*.md"))}
     for question, _, spans, _ in A:
         for span in spans:
             assert sum(span in t for t in corpus.values()) == 1, (question, span)
+    for topics in (LISTING, LISTING_HELD_OUT):
+        assert all(d in corpus for documents in topics.values() for d in documents)
     data = {
         "answerable": [{"question": q, "category": c, "spans": s, "must": m} for q, c, s, m in A],
         "unanswerable": U,
+        "unanswerable_held_out": U_HELD_OUT,
+        "listing": LISTING,
+        "listing_held_out": LISTING_HELD_OUT,
         "contradiction_pairs": [{"a": a, "b": b, "contradicts": y} for a, b, y in C],
         "contradiction_pairs_held_out": [
             {"a": a, "b": b, "contradicts": y} for a, b, y in HELD_OUT

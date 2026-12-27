@@ -1,0 +1,53 @@
+{
+ "threshold": 0.28,
+ "details": {
+  "machine learning": {
+   "missed": [
+    "transformers"
+   ],
+   "wrong": []
+  },
+  "neuroscience": {
+   "missed": [
+    "human-memory",
+    "sleep"
+   ],
+   "wrong": []
+  },
+  "biology": {
+   "missed": [
+    "human-memory",
+    "sleep"
+   ],
+   "wrong": []
+  },
+  "the brain": {
+   "missed": [
+    "sleep"
+   ],
+   "wrong": [
+    "transformers"
+   ]
+  },
+  "search engines": {
+   "missed": [
+    "project-lighthouse"
+   ],
+   "wrong": [
+    "database-indexes"
+   ]
+  }
+ },
+ "development": {
+  "topics": 9,
+  "precision": 1.0,
+  "recall": 0.6875,
+  "topics not in the library, correctly empty": "3 of 3"
+ },
+ "held out": {
+  "topics": 12,
+  "precision": 0.8182,
+  "recall": 0.8182,
+  "topics not in the library, correctly empty": "3 of 3"
+ }
+}

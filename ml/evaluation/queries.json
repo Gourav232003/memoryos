@@ -637,6 +637,87 @@
   "What causes sleep apnoea?",
   "What is the capital of Mongolia?"
  ],
+ "unanswerable_held_out": [
+  "How long did it take to write the Adam paper?",
+  "What salary does Tomas Berg earn?",
+  "Which vitamin improves deep sleep?",
+  "How many parameters does BERT have?",
+  "What colour is a coffee flower?",
+  "Which astronaut was born in Ohio?",
+  "What is the licence of pgvector?",
+  "How do cacti store carbon dioxide at night?",
+  "Which university first taught gradient descent?",
+  "What temperature should milk be for a cappuccino?",
+  "Who was the first patient studied for memory loss?",
+  "What hardware is needed to train a transformer?"
+ ],
+ "listing": {
+  "deep learning": [
+   "neural-networks",
+   "gradient-descent",
+   "regularisation",
+   "transformers"
+  ],
+  "machine learning": [
+   "neural-networks",
+   "gradient-descent",
+   "regularisation",
+   "transformers",
+   "evaluation-metrics"
+  ],
+  "neuroscience": [
+   "human-memory",
+   "sleep"
+  ],
+  "biology": [
+   "photosynthesis",
+   "human-memory",
+   "sleep"
+  ],
+  "space exploration": [
+   "apollo"
+  ],
+  "overfitting": [
+   "regularisation"
+  ],
+  "cooking": [],
+  "finance": [],
+  "music": []
+ },
+ "listing_held_out": {
+  "optimisation algorithms": [
+   "gradient-descent"
+  ],
+  "natural language processing": [
+   "transformers"
+  ],
+  "plants": [
+   "photosynthesis"
+  ],
+  "the brain": [
+   "human-memory",
+   "sleep"
+  ],
+  "SQL performance": [
+   "database-indexes"
+  ],
+  "drinks": [
+   "coffee"
+  ],
+  "NASA": [
+   "apollo"
+  ],
+  "search engines": [
+   "evaluation-metrics",
+   "project-lighthouse"
+  ],
+  "studying effectively": [
+   "human-memory"
+  ],
+  "football": [],
+  "tax law": [],
+  "painting": []
+ },
  "contradiction_pairs": [
   {
    "a": "The perceptron was introduced in 1958.",

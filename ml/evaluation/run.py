@@ -3,6 +3,7 @@
     python run.py load                    ingest the corpus through the real pipeline
     python run.py retrieval               ranking quality by strategy, and latency
     python run.py answers --provider X    correctness, faithfulness and abstention
+    python run.py listing                 finding every document about a topic
     python run.py contradictions          detection quality, with and without the subject check
     python run.py scifact                 public benchmark (downloads BEIR SciFact)
 
@@ -165,8 +166,9 @@ def answers(args) -> None:
     # A different, larger NLI model judges the answers, so the system does not mark its own work.
     judge = ModelRegistry(ModelConfig(nli="cross-encoder/nli-deberta-v3-base"))
     rows = []
+    held_out = set(DATA["unanswerable_held_out"])
     questions = [(q["question"], q) for q in DATA["answerable"]] + [
-        (q, None) for q in DATA["unanswerable"]
+        (q, None) for q in DATA["unanswerable"] + DATA["unanswerable_held_out"]
     ]
     questions = questions[args.part :: args.parts]
     for question, spec in questions:
@@ -175,6 +177,7 @@ def answers(args) -> None:
         meta, body = message["meta"], message["content"]
         row = {
             "question": question, "answerable": spec is not None, "answer": body,
+            "held_out": question in held_out,
             "abstained": meta["abstained"], "removed": meta["removed"], "notice": meta["notice"],
             "ms": meta["latency_ms"],
         }  # fmt: skip
@@ -204,17 +207,28 @@ def summarise(rows: list[dict], provider: str) -> dict:
     good, bad = [r for r in rows if r["answerable"]], [r for r in rows if not r["answerable"]]
     given = [r for r in good if not r["abstained"]]
     sentences = [s for r in rows for s in r.get("faithful", [])]
+    groups = {
+        "unanswerable": [r for r in bad if not r["held_out"]],
+        "unanswerable, held out": [r for r in bad if r["held_out"]],
+    }
     return {
         "provider": provider,
         "answerable": len(good),
-        "unanswerable": len(bad),
         "answered": mean(int(not r["abstained"]) for r in good),
         "correct (all answerable)": mean(int(r.get("correct", False)) for r in good),
         "correct (when answered)": mean(int(r["correct"]) for r in given),
         "cites the right source": mean(int(r["cites_right_source"]) for r in given),
         "faithful sentences (independent judge)": mean(int(s) for s in sentences),
         "sentences judged": len(sentences),
-        "declined unanswerable": mean(int(r["abstained"]) for r in bad),
+        "answered with a warning (answerable)": mean(int(bool(r["notice"])) for r in given),
+        **{
+            name: {
+                "questions": len(group),
+                "declined": mean(int(r["abstained"]) for r in group),
+                "declined or warned": mean(int(r["abstained"] or bool(r["notice"])) for r in group),
+            }
+            for name, group in groups.items()
+        },
         "sentences removed by the checker": sum(len(r["removed"]) for r in rows),
         "p50 ms": percentile([r["ms"] for r in rows], 0.5),
         "p95 ms": percentile([r["ms"] for r in rows], 0.95),
@@ -228,6 +242,47 @@ def merge(args) -> None:
     save(f"answers-{args.provider}", summarise(rows, args.provider))
     for p in parts:
         p.unlink()
+
+
+def listing(_) -> None:
+    """Which documents "Find all documents about X" returns, against hand-made labels."""
+    from app.assistant import engine as assistant
+
+    uid = user_id(CORPUS_USER)
+    out: dict = {"threshold": assistant.ABOUT_TOPIC, "details": {}}
+    with session_scope() as db:
+        names = {
+            str(d.id): Path(d.filename).stem
+            for d in db.scalars(select(Document).where(Document.user_id == uid))
+        }
+    for split in ("listing", "listing_held_out"):
+        tp = found = wanted = empty_right = 0
+        for topic, labels in DATA[split].items():
+            *_, last = assistant.ask(uid, f"Find all documents related to {topic}.")
+            message = last["message"]
+            got = (
+                set()
+                if message["meta"]["abstained"]
+                else {names[s["document_id"]] for s in message["sources"]}
+            )
+            tp += len(got & set(labels))
+            found += len(got)
+            wanted += len(labels)
+            empty_right += not labels and not got
+            if got != set(labels):
+                out["details"][topic] = {
+                    "missed": sorted(set(labels) - got),
+                    "wrong": sorted(got - set(labels)),
+                }
+        out["held out" if split.endswith("held_out") else "development"] = {
+            "topics": len(DATA[split]),
+            "precision": round(tp / max(found, 1), 4),
+            "recall": round(tp / wanted, 4),
+            "topics not in the library, correctly empty": (
+                f"{empty_right} of {sum(not v for v in DATA[split].values())}"
+            ),
+        }
+    save("listing", out)
 
 
 def contradictions(_) -> None:
@@ -339,7 +394,7 @@ if __name__ == "__main__":
     )
     suites = {
         "load": load, "retrieval": retrieval_suite, "answers": answers, "merge": merge,
-        "contradictions": contradictions, "scifact": scifact,
+        "listing": listing, "contradictions": contradictions, "scifact": scifact,
     }  # fmt: skip
     parser.add_argument("suite", choices=suites)
     parser.add_argument("--provider", default="extractive")
