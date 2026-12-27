@@ -58,7 +58,7 @@ flowchart LR
 | `backend/app/auth` | Password hashing, JWTs, refresh rotation | database |
 | `backend/app/db` | Models and sessions | none |
 | `frontend` | Web application | HTTP API only |
-| `infra` | Containers, proxy, deployment manifests | none |
+| `backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`, `render.yaml` | Containers, proxy, deployment manifests | none |
 
 ## Ingestion pipeline
 
@@ -107,8 +107,16 @@ flowchart LR
 
 BM25 is computed exactly, in SQL, from the lexeme positions in a generated `tsvector`
 column. There is no separate search index to keep in step, so results are transactional and
-identical for every worker. Vector search uses an HNSW index with iterative scans so that
-per-user filtering does not starve the result set.
+identical for every worker.
+
+Vector search scans a user's passages exactly while there are 20,000 or fewer: that takes a few
+milliseconds and cannot miss anything. Larger libraries use an HNSW index, with iterative scans
+where pgvector supports them (0.8 and later), so that filtering by user does not starve the
+result set.
+
+Passages are embedded and reranked together with their document title and heading. A paragraph
+rarely repeats what its document is about, and adding this context raised the reranker's MRR on
+the evaluation corpus from 0.945 to 0.980.
 
 ## Memory model
 
@@ -123,11 +131,24 @@ exponential decay on the time since it was last used.
 documents count and repeats within one document count less, then discounts for open
 contradictions. See `ml/memoryos_ml/scoring.py` for the formulas.
 
-**Contradictions** are proposed only between memories that are semantically close and share an
-entity, then confirmed by an NLI cross-encoder run in both directions. The user resolves them
+**Contradictions** are proposed only between memories that are semantically close and have the same
+grammatical subject, then confirmed by an NLI cross-encoder run in both directions. The subject
+check matters: without it, NLI flags pairs such as "light roasts ..." and "dark roasts ...". The user resolves them
 by keeping one side, keeping both, or dismissing.
 
+## Concepts and relations
+
+spaCy supplies people, organisations, places and works. Domain concepts, which general NER does
+not know, are mined from noun phrases and ranked by frequency, length and use in headings.
+Relations come from dependency parses ("X requires Y", "X is a type of Y"). Two concepts that share
+a sentence are also linked, as `related_to`, when they do so repeatedly or are close in meaning.
+Every relation keeps the sentence it came from.
+
 ## Grounded answers
+
+Questions about the library itself ("What topics have I discussed most?", "What did I add last
+week?", "What do I struggle with?") are computed from the database. All others follow these steps.
+
 
 1. Retrieve chunks, memories and past conversation turns.
 2. If the best reranker score is under the abstention threshold, say that nothing stored
@@ -136,6 +157,9 @@ by keeping one side, keeping both, or dismissing.
    source sentences directly.
 4. Split the answer into sentences and check each one against the sources with NLI.
    Unsupported sentences are removed; the check results are returned to the client.
+
+A supported sentence is not necessarily a relevant one. When the best source is only loosely
+related, the answer says so. [EVALUATION.md](EVALUATION.md) reports how often this goes wrong.
 
 Answers appear only after step 4. The stream carries progress events, not unverified tokens.
 
