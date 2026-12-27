@@ -68,7 +68,9 @@ def test_compare_terms():
 
 
 def test_follow_ups():
-    assert resolve_follow_up("Why does it matter?", ["What is dropout?"]).startswith("What is dropout")
+    assert resolve_follow_up("Why does it matter?", ["What is dropout?"]).startswith(
+        "What is dropout"
+    )
     q = "How is sourdough bread leavened?"
     assert resolve_follow_up(q, ["What is dropout?"]) == q
 
@@ -88,7 +90,9 @@ def test_search_modes(library, mode):
 
 
 def test_search_matches_meaning_without_shared_words(library):
-    hits = library.post("/search", json={"query": "baking loaves with natural microbes"}).json()["hits"]
+    hits = library.post("/search", json={"query": "baking loaves with natural microbes"}).json()[
+        "hits"
+    ]
     assert hits[0]["title"] == "Sourdough"
 
 
@@ -120,7 +124,9 @@ def test_bm25_matches_reference(library):
         tf = {
             (i, lex): n
             for i, lex, n in db.execute(
-                text("SELECT c.id, t.lexeme, cardinality(t.positions) FROM chunks c, unnest(c.tsv) t WHERE user_id = :u"),
+                text(
+                    "SELECT c.id, t.lexeme, cardinality(t.positions) FROM chunks c, unnest(c.tsv) t WHERE user_id = :u"
+                ),
                 {"u": library.id},
             )
         }
@@ -131,7 +137,12 @@ def test_bm25_matches_reference(library):
             s = 0.0
             for t in terms:
                 f, df = tf.get((i, t), 0), sum((r[0], t) in tf for r in rows)
-                s += math.log(1 + (n - df + 0.5) / (df + 0.5)) * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * dl / avg))
+                s += (
+                    math.log(1 + (n - df + 0.5) / (df + 0.5))
+                    * f
+                    * 2.2
+                    / (f + 1.2 * (0.25 + 0.75 * dl / avg))
+                )
             if s:
                 expected[i] = s
         sql = _BM25.format(table="chunks", length="t.word_count", active="t.active", restrict="")
@@ -139,7 +150,13 @@ def test_bm25_matches_reference(library):
             r.id: r.score
             for r in db.execute(
                 text(sql),
-                {"query": "overfitting networks", "user_id": library.id, "k1": 1.2, "b": 0.75, "limit": 99},
+                {
+                    "query": "overfitting networks",
+                    "user_id": library.id,
+                    "k1": 1.2,
+                    "b": 0.75,
+                    "limit": 99,
+                },
             )
         }
     assert got == pytest.approx(expected)
@@ -157,15 +174,22 @@ def test_memories_have_evidence_and_scores(library):
 def test_independent_sources_raise_confidence(account):
     account.upload("a.md", "# Tea\n\nGreen tea contains caffeine and antioxidants.\n")
     before = account.get("/memories").json()["items"][0]
-    account.upload("b.md", "# Drinks\n\nGreen tea contains caffeine and antioxidants. Water is a clear drink that contains no caffeine.\n")
+    account.upload(
+        "b.md",
+        "# Drinks\n\nGreen tea contains caffeine and antioxidants. Water is a clear drink that contains no caffeine.\n",
+    )
     after = account.get(f"/memories/{before['id']}").json()
     assert len(after["evidence"]) == 2
     assert after["confidence"] > before["confidence"]
 
 
 def contradicting(account):
-    account.upload("a.md", "# Perceptron\n\nThe perceptron was introduced by Frank Rosenblatt in 1958.\n")
-    account.upload("b.md", "# History\n\nThe perceptron was introduced by Frank Rosenblatt in 1962.\n")
+    account.upload(
+        "a.md", "# Perceptron\n\nThe perceptron was introduced by Frank Rosenblatt in 1958.\n"
+    )
+    account.upload(
+        "b.md", "# History\n\nThe perceptron was introduced by Frank Rosenblatt in 1962.\n"
+    )
     found = account.get("/discoveries/contradictions").json()
     assert len(found) == 1
     return found[0]
@@ -173,7 +197,9 @@ def contradicting(account):
 
 def test_contradiction_is_found_and_resolved(account):
     c = contradicting(account)
-    assert {"1958", "1962"} == {w for m in (c["memory_a"], c["memory_b"]) for w in ("1958", "1962") if w in m["content"]}
+    assert {"1958", "1962"} == {
+        w for m in (c["memory_a"], c["memory_b"]) for w in ("1958", "1962") if w in m["content"]
+    }
     assert "1958" in c["explanation"] and c["memory_a"]["contradicted"]
     low = c["memory_a"]["confidence"]
     path = f"/discoveries/contradictions/{c['id']}/resolve"
@@ -189,13 +215,20 @@ def test_unrelated_statements_do_not_contradict(library):
 
 
 def test_memory_crud(library):
-    r = library.post("/memories", json={"content": "Overfitting is my weakest topic.", "kind": "note"})
+    r = library.post(
+        "/memories", json={"content": "Overfitting is my weakest topic.", "kind": "note"}
+    )
     assert r.status_code == 201
     m = r.json()
     assert m["origin"] == "manual" and m["confidence"] >= 0.8
     assert "Overfitting" in {e["name"] for e in m["entities"]}
-    assert library.post("/memories", json={"content": "overfitting is my weakest topic."}).status_code == 409
-    r = library.patch(f"/memories/{m['id']}", json={"pinned": True, "content": "Overfitting is now clear to me."})
+    assert (
+        library.post("/memories", json={"content": "overfitting is my weakest topic."}).status_code
+        == 409
+    )
+    r = library.patch(
+        f"/memories/{m['id']}", json={"pinned": True, "content": "Overfitting is now clear to me."}
+    )
     assert r.json()["pinned"] and r.json()["importance"] >= 0.9
     r = library.patch(f"/memories/{m['id']}", json={"status": "outdated"})
     assert r.json()["status"] == "outdated"
@@ -206,7 +239,9 @@ def test_memory_crud(library):
 
 
 def test_editing_a_memory_can_reveal_a_contradiction(account):
-    account.upload("a.md", "# Perceptron\n\nThe perceptron was introduced by Frank Rosenblatt in 1958.\n")
+    account.upload(
+        "a.md", "# Perceptron\n\nThe perceptron was introduced by Frank Rosenblatt in 1958.\n"
+    )
     account.post("/memories", json={"content": "The perceptron was introduced in 1971."})
     assert len(account.get("/discoveries/contradictions").json()) == 1
 
@@ -270,7 +305,11 @@ def test_recommendations_and_learning_path(library):
     target = entity(library, "Classification")
     steps = library.get("/discoveries/learning-path", params={"target": target["id"]}).json()
     names = [s["name"].lower() for s in steps]
-    assert names.index("machine learning") < names.index("supervised learning") < names.index("classification")
+    assert (
+        names.index("machine learning")
+        < names.index("supervised learning")
+        < names.index("classification")
+    )
     assert next(s for s in steps if s["role"] == "target")["documents"]
 
 
@@ -280,7 +319,9 @@ def test_dashboard_counts_are_real(library):
     d = library.get("/dashboard").json()
     assert d["totals"]["documents"] == 3
     assert d["totals"]["memories"] == library.get("/memories").json()["total"]
-    assert d["growth"][-1]["memories"] == d["totals"]["memories"] and d["growth"][0]["memories"] == 0
+    assert (
+        d["growth"][-1]["memories"] == d["totals"]["memories"] and d["growth"][0]["memories"] == 0
+    )
     assert d["retrieval"]["questions"] == 1 and d["retrieval"]["answered"] == 1
     assert len(d["activity"]) == 3
 
@@ -329,7 +370,9 @@ def test_every_user_table_is_emptied_on_account_deletion(library):
     assert r.status_code == 204
     with get_engine().connect() as conn:
         tables = conn.scalars(
-            text("SELECT table_name FROM information_schema.columns WHERE column_name = 'user_id' AND table_schema = 'public'")
+            text(
+                "SELECT table_name FROM information_schema.columns WHERE column_name = 'user_id' AND table_schema = 'public'"
+            )
         ).all()
         assert len(tables) >= 14
         for t in tables:

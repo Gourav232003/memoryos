@@ -13,7 +13,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app import jobs
-from app.api import auth, dashboard, discoveries, documents, graph, health, memories, search
+from app.api import (
+    assistant,
+    auth,
+    dashboard,
+    discoveries,
+    documents,
+    graph,
+    health,
+    memories,
+    search,
+)
+from app.api import settings as settings_api
 from app.core.config import get_settings
 from app.core.errors import AppError
 from app.core.logging import configure_logging, get_logger
@@ -82,7 +93,18 @@ def create_app() -> FastAPI:
         log.exception("unhandled_error", path=request.url.path, exc_info=exc)
         return JSONResponse({"detail": "Something went wrong on our side."}, status_code=500)
 
-    for module in (auth, documents, memories, search, graph, discoveries, dashboard, health):
+    for module in (
+        auth,
+        documents,
+        memories,
+        search,
+        graph,
+        assistant,
+        discoveries,
+        dashboard,
+        settings_api,
+        health,
+    ):
         app.include_router(module.router, prefix="/api/v1")
     return app
 

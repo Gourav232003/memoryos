@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     max_text_chars: int = 3_000_000
 
     llm_provider: Literal["extractive", "local", "anthropic", "openai"] = "extractive"
-    llm_max_tokens: int = 4000
+    llm_max_tokens: int = 8000
     llm_timeout_seconds: float = 90
     local_llm_model: str | None = None
     anthropic_api_key: SecretStr | None = None
