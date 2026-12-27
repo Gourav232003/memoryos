@@ -55,6 +55,7 @@ class Hit:
     confidence: float | None = None
     vector_rank: int | None = None
     keyword_rank: int | None = None
+    similarity: float = 0.0  # cosine to the query, kept when reranking replaces the score
     fused: float = 0.0
     extra: dict = field(default_factory=dict)
 
@@ -251,6 +252,7 @@ def search_chunks(
                 flagged=c.flagged,
                 vector_rank=v_rank.get(i),
                 keyword_rank=k_rank.get(i),
+                similarity=round(max(0.0, cosine), 4),
                 fused=round(fused[i], 5),
             )
         )

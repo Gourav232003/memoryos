@@ -42,6 +42,7 @@ log = get_logger(__name__)
 ABSTAIN_BELOW = 0.10  # best source relevance; see docs/EVALUATION.md
 WEAK_BELOW = 0.50
 SOURCE_FLOOR = 0.02
+ABOUT_TOPIC = 0.28  # passage similarity at which a document counts as being about a topic
 MAX_SOURCES = 8
 
 
@@ -117,15 +118,8 @@ def ask(
                 )  # fmt: skip
                 yield {"type": "status", "stage": "checking"}
                 draft = _verify(query, draft)
-                if (
-                    draft.provider == "extractive"
-                    and not draft.abstained
-                    and not draft.notice
-                    and max(h.score for h in gathered) < WEAK_BELOW
-                ):
-                    draft.notice = (
-                        "This is a loose match. It may not answer your question directly."
-                    )
+                if not draft.abstained and not draft.notice:
+                    draft.notice = _doubt(query, asked_for if statements else question, draft)
 
             log_event(
                 db, user_id, "assistant", question, asked.embedding, draft.sources,
@@ -309,12 +303,20 @@ def _list_documents(db: Session, user_id, query: ParsedQuery, filters: Filters) 
     hits = retrieval.search_chunks(db, user_id, query.search_text, filters, k=30).hits
     best: dict[uuid.UUID, Hit] = {}
     for h in hits:
-        if h.score >= ABSTAIN_BELOW and h.document_id not in best:
+        # The reranker judges whether a passage answers a question, and few passages "answer" a
+        # bare topic such as "deep learning". Similarity finds the documents that are about it.
+        h.score = max(h.score, h.similarity if h.similarity >= ABOUT_TOPIC else 0.0)
+        if h.score >= ABSTAIN_BELOW and (
+            h.document_id not in best or h.score > best[h.document_id].score
+        ):
             best[h.document_id] = h
-    sources = list(best.values())[:10]
+    sources = sorted(best.values(), key=lambda h: -h.score)[:10]
     if not sources:
         return _abstain(query, [])
-    lines = [f"{len(sources)} of your documents cover this:"]
+    many = len(sources) > 1
+    lines = [
+        f"{len(sources)} of your documents cover this:" if many else "One document covers this:"
+    ]
     for i, h in enumerate(sources, start=1):
         lines.append(f"- {h.title} [{i}]")
     return Draft("\n".join(lines), sources, "extractive", computed=True)
@@ -437,7 +439,7 @@ def _quote(query: ParsedQuery, sources: list[Hit]) -> str:
             # A sentence that mentions both terms belongs to the first only.
             picked = [s for s in picked if not any(s in p for p in parts)]
             if picked:
-                named = picked[0].lower().startswith(term.lower())
+                named = re.match(rf"((the|an?) )?{re.escape(term)}", picked[0], re.I)
                 label = "" if named else f"{term[0].upper() + term[1:]}: "
                 parts.append(label + " ".join(picked))
         return "\n".join(parts)
@@ -478,6 +480,56 @@ def _best_sentences(question: str, sources: list[tuple[int, Hit]], limit: int) -
     first_seen = {pool[i][0]: rank for rank, i in reversed(list(enumerate(chosen)))}
     chosen.sort(key=lambda i: (first_seen[pool[i][0]], pool[i][1]))
     return [f"{pool[i][2]} [{pool[i][0]}]" for i in chosen]
+
+
+# Words that say what kind of answer is wanted, not what the question is about.
+_GENERIC = frozenset(
+    "advantage aim answer benefit concept date day definition difference document effect example "
+    "explanation fact file form function idea kind lot meaning method month name note number part "
+    "people person place point problem purpose question reason result role sort source step thing "
+    "time topic type use way week work year".split()
+)
+
+
+def _unmentioned(question: str, sources: list[Hit]) -> list[str]:
+    """Nouns in the question that no source contains, such as "budget".
+
+    A quotation can be true, relevant to the subject and still not answer. A missing key word is
+    the clearest sign of that, and one the reader can judge.
+    """
+
+    def flat(s: str) -> str:
+        return s.lower().replace("z", "s")  # -ise and -ize spellings
+
+    corpus = flat("\n".join(f"{h.title}\n{h.heading or ''}\n{h.text}" for h in sources))
+
+    def present(token) -> bool:
+        lemma = flat(token.lemma_)
+        return re.search(rf"\b{re.escape(lemma[: max(4, len(lemma) - 2)])}", corpus) is not None
+
+    missing = []
+    for t in get_models().nlp()(question):
+        if t.pos_ not in ("NOUN", "PROPN") or len(t) < 3 or t.lemma_.lower() in _GENERIC:
+            continue
+        # "vector store": one half of a compound is enough to show the sources are on the subject.
+        partners = [c for c in t.children if c.dep_ == "compound"]
+        if t.dep_ == "compound":
+            partners.append(t.head)
+        if not present(t) and not any(present(p) for p in partners):
+            missing.append(t.text)
+    return missing
+
+
+def _doubt(query: ParsedQuery, question: str, draft: Draft) -> str | None:
+    """Why an answer may miss the question, if there is reason to think so."""
+    if query.intent != "answer":
+        return None
+    if missing := _unmentioned(question, draft.sources):
+        words = " or ".join(f"“{w}”" for w in missing[:2])
+        return f"Your sources do not mention {words}, so this may not answer your question."
+    if draft.provider == "extractive" and max(h.score for h in draft.sources) < WEAK_BELOW:
+        return "This is a loose match. It may not answer your question directly."
+    return None
 
 
 # -- checking ------------------------------------------------------------------------------------

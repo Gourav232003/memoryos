@@ -82,6 +82,21 @@ def test_list_documents(library):
     assert "Sourdough" not in m["content"]
 
 
+def test_list_documents_by_a_topic_they_never_name(library):
+    m, _, _ = ask(library, "Find all documents related to AI research.")
+    assert "Machine Learning Basics" in m["content"] and "Neural Networks" in m["content"]
+    assert "Sourdough" not in m["content"]
+    m, _, _ = ask(library, "Find all documents related to tax law.")
+    assert m["meta"]["abstained"]
+
+
+def test_a_missing_key_word_is_pointed_out(library):
+    m, _, _ = ask(library, "What is the price of a sourdough starter?")
+    assert not m["meta"]["abstained"] and "“price”" in m["meta"]["notice"]
+    m, _, _ = ask(library, "Who introduced the perceptron?")
+    assert m["meta"]["notice"] is None
+
+
 def test_a_statement_before_a_question_does_not_become_the_answer(library):
     m, _, _ = ask(library, "I am studying for an exam in June. Who introduced the perceptron?")
     assert "Frank Rosenblatt" in m["content"] and "exam" not in m["content"]
