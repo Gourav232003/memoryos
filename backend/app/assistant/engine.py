@@ -428,14 +428,18 @@ def _write(
 def _quote(query: ParsedQuery, sources: list[Hit]) -> str:
     """Answer with the source sentences most relevant to the question."""
     if query.compare:
-        parts = []
+        parts: list[str] = []
         for term in query.compare:
             relevant = [
                 (i, s) for i, s in enumerate(sources, start=1) if term in s.extra.get("about", [])
             ]
             picked = _best_sentences(f"What is {term}?", relevant, 2)
+            # A sentence that mentions both terms belongs to the first only.
+            picked = [s for s in picked if not any(s in p for p in parts)]
             if picked:
-                parts.append(f"{term[0].upper() + term[1:]}: " + " ".join(picked))
+                named = picked[0].lower().startswith(term.lower())
+                label = "" if named else f"{term[0].upper() + term[1:]}: "
+                parts.append(label + " ".join(picked))
         return "\n".join(parts)
     return " ".join(_best_sentences(query.search_text, list(enumerate(sources, start=1)), 4))
 
