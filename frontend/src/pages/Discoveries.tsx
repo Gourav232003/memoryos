@@ -173,7 +173,7 @@ function GapsView() {
             <li key={g.entity_id} className="flex items-start justify-between gap-4 px-5 py-4">
               <div>
                 <Link to={`/graph?focus=${g.entity_id}`} className="font-semibold hover:underline">{g.name}</Link>
-                <p className="text-soft">{g.reasons.join('. ')}</p>
+                <p className="text-soft">{g.reasons.join(', ')}</p>
               </div>
               <Link to={`/discoveries?tab=path&target=${g.entity_id}`} className="text-accent shrink-0 text-sm hover:underline">Plan it</Link>
             </li>

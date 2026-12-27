@@ -111,9 +111,12 @@
 .react-flow__controls-button {
   background: var(--color-raised) !important;
   border-color: var(--color-line) !important;
-  fill: var(--color-soft) !important;
+  color: var(--color-ink) !important;
   width: 32px !important;
   height: 32px !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

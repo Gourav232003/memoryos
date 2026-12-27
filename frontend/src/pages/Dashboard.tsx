@@ -97,7 +97,7 @@ export default function Dashboard() {
     ['Documents', t.documents, `${t.documents_this_week} this week`, '/knowledge'],
     ['Memories', t.memories, `${t.memories_this_week} this week`, '/memory'],
     ['Concepts and names', t.entities, `${plural(t.relations, 'link')}`, '/graph'],
-    ['Words read', t.words, d.average_confidence === null ? '' : `Memories ${confidenceLabel(d.average_confidence).toLowerCase()} on average`, '/knowledge'],
+    ['Words read', t.words, d.average_confidence === null ? '' : `Average memory confidence ${percent(d.average_confidence)}`, '/knowledge'],
   ]
   const biggest = Math.max(1, ...d.topics.map((x) => x.passages))
   const typeTotal = Object.values(d.entity_types).reduce((a, b) => a + b, 0)
