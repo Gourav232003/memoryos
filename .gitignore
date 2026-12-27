@@ -37,3 +37,7 @@ pgdata/
 .DS_Store
 .vercel
 .claude/
+
+# Browser tests
+test-results/
+playwright-report/

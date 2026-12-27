@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/newsreader';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  /* The serif marks the user's own material: memories, excerpts, passages. */
+  --font-own: 'Newsreader Variable', Georgia, serif;
+
+  --color-ground: #111214;
+  --color-panel: #17181a;
+  --color-raised: #1f2124;
+  --color-line: #2a2c30;
+  --color-line-strong: #3b3e43;
+  --color-ink: #f1f0ed;
+  --color-soft: #b4b4b0;
+  --color-faint: #8b8c8a;
+  --color-accent: #9fd0ff;
+  --color-accent-deep: #1c3044;
+
+  --color-good: #0aac23;
+  --color-warning: #fbb315;
+  --color-critical: #dc3c3d;
+  --color-critical-ink: #ff8f8d;
+
+  --color-c1: #338ced;
+  --color-c2: #e76624;
+  --color-c3: #00a888;
+  --color-c4: #d28e05;
+  --color-c5: #e24d8b;
+  --color-c6: #9887ef;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-ground text-ink font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  button,
+  [role='button'],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #2f5273;
+  }
+  * {
+    scrollbar-color: var(--color-line-strong) transparent;
+    scrollbar-width: thin;
+  }
+  dialog::backdrop {
+    background: rgb(8 9 10 / 0.7);
+  }
+}
+
+@layer components {
+  .own {
+    font-family: var(--font-own);
+    font-size: 1.12em;
+    line-height: 1.5;
+  }
+  .field {
+    @apply bg-ground border-line text-ink placeholder:text-faint h-10 w-full rounded-lg border px-3;
+  }
+  .field:hover {
+    @apply border-line-strong;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 34px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238b8c8a' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+  }
+  textarea.field {
+    @apply h-auto py-2.5;
+  }
+  .panel {
+    @apply bg-panel border-line rounded-2xl border;
+  }
+  .glass {
+    background: rgb(23 24 26 / 0.78);
+    backdrop-filter: blur(18px);
+    @apply border-line-strong border;
+  }
+}
+
+.react-flow__attribution {
+  background: transparent !important;
+}
+.react-flow__attribution a {
+  color: var(--color-faint) !important;
+}
+.react-flow__controls {
+  box-shadow: none !important;
+}
+.react-flow__controls-button {
+  background: var(--color-raised) !important;
+  border-color: var(--color-line) !important;
+  fill: var(--color-soft) !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
