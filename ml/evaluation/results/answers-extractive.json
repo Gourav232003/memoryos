@@ -7,11 +7,11 @@
  "correct (when answered)": 0.9565,
  "cites the right source": 1.0,
  "faithful sentences (independent judge)": 1.0,
- "sentences judged": 82,
+ "sentences judged": 81,
  "declined unanswerable": 0.625,
  "sentences removed by the checker": 0,
- "p50 ms": 303,
- "p95 ms": 574,
+ "p50 ms": 253,
+ "p95 ms": 462,
  "details": [
   {
    "question": "What does backpropagation compute?",
@@ -20,7 +20,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 4458,
+   "ms": 4473,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -35,7 +35,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 355,
+   "ms": 291,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -50,7 +50,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 351,
+   "ms": 291,
    "correct": false,
    "cites_right_source": true,
    "faithful": [
@@ -66,7 +66,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 333,
+   "ms": 269,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -81,7 +81,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 338,
+   "ms": 275,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -96,7 +96,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 363,
+   "ms": 303,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -113,7 +113,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 318,
+   "ms": 255,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -128,7 +128,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 338,
+   "ms": 265,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -144,7 +144,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 320,
+   "ms": 259,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -155,15 +155,14 @@
   {
    "question": "What is the difference between L1 and L2 regularisation?",
    "answerable": true,
-   "answer": "L1: L1 regularisation adds the sum of absolute weights and drives many of them to exactly zero, which makes it useful for feature selection. [1]\nL2 regularisation: L2 regularisation adds the sum of squared weights to the loss and pushes weights towards small values. [1] L1 regularisation adds the sum of absolute weights and drives many of them to exactly zero, which makes it useful for feature selection. [1]",
+   "answer": "L1 regularisation adds the sum of absolute weights and drives many of them to exactly zero, which makes it useful for feature selection. [1]\nL2 regularisation adds the sum of squared weights to the loss and pushes weights towards small values. [1]",
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 624,
+   "ms": 488,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
-    true,
     true,
     true
    ],
@@ -176,7 +175,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 362,
+   "ms": 300,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -192,7 +191,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 327,
+   "ms": 267,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -207,7 +206,7 @@
    "abstained": false,
    "removed": [],
    "notice": "This is a loose match. It may not answer your question directly.",
-   "ms": 304,
+   "ms": 259,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -222,7 +221,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 276,
+   "ms": 233,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -237,7 +236,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 265,
+   "ms": 228,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -252,7 +251,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 342,
+   "ms": 281,
    "correct": false,
    "cites_right_source": true,
    "faithful": [
@@ -267,16 +266,16 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 280
+   "ms": 222
   },
   {
    "question": "What is the difference between BERT and GPT?",
    "answerable": true,
-   "answer": "BERT: BERT is an encoder-only model trained to predict masked words. [1]\nGPT: GPT is a decoder-only model trained to predict the next token. [1]",
+   "answer": "BERT is an encoder-only model trained to predict masked words. [1]\nGPT is a decoder-only model trained to predict the next token. [1]",
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 574,
+   "ms": 462,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -292,7 +291,7 @@
    "abstained": false,
    "removed": [],
    "notice": "This is a loose match. It may not answer your question directly.",
-   "ms": 301,
+   "ms": 244,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -307,7 +306,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 328,
+   "ms": 262,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -318,11 +317,11 @@
   {
    "question": "What is the difference between precision and recall?",
    "answerable": true,
-   "answer": "Precision: Precision is the share of positive predictions that are truly positive. [1] The F1 score is the harmonic mean of precision and recall. [1]\nRecall: Recall is the share of actual positives that the model finds. [1]",
+   "answer": "Precision is the share of positive predictions that are truly positive. [1] The F1 score is the harmonic mean of precision and recall. [1]\nRecall is the share of actual positives that the model finds. [1]",
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 640,
+   "ms": 518,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -339,7 +338,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 339,
+   "ms": 266,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -354,7 +353,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 293,
+   "ms": 237,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -369,7 +368,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 296,
+   "ms": 245,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -384,7 +383,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 388,
+   "ms": 326,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -402,7 +401,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 372,
+   "ms": 301,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -420,7 +419,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 330,
+   "ms": 265,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -435,7 +434,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 276
+   "ms": 227
   },
   {
    "question": "How many items fit in working memory?",
@@ -444,7 +443,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 302,
+   "ms": 252,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -459,7 +458,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 295,
+   "ms": 241,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -475,7 +474,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 274
+   "ms": 221
   },
   {
    "question": "What study method beats cramming?",
@@ -484,7 +483,7 @@
    "abstained": false,
    "removed": [],
    "notice": "This is a loose match. It may not answer your question directly.",
-   "ms": 301,
+   "ms": 242,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -502,7 +501,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 319,
+   "ms": 258,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -518,7 +517,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 300,
+   "ms": 253,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -533,7 +532,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 303,
+   "ms": 246,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -548,7 +547,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 254
+   "ms": 203
   },
   {
    "question": "Why does coffee make me feel awake?",
@@ -557,7 +556,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 294,
+   "ms": 235,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -572,7 +571,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 306,
+   "ms": 248,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -587,7 +586,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 321,
+   "ms": 255,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -602,7 +601,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 330,
+   "ms": 258,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -617,7 +616,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 335,
+   "ms": 269,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -632,7 +631,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 297,
+   "ms": 271,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -648,7 +647,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 289,
+   "ms": 244,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -665,7 +664,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 319,
+   "ms": 260,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -681,7 +680,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 290,
+   "ms": 237,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -696,7 +695,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 301,
+   "ms": 251,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -711,7 +710,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 294,
+   "ms": 240,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -726,7 +725,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 328,
+   "ms": 270,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -744,7 +743,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 335,
+   "ms": 266,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -759,7 +758,7 @@
    "abstained": false,
    "removed": [],
    "notice": "This is a loose match. It may not answer your question directly.",
-   "ms": 287,
+   "ms": 228,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -774,7 +773,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 297
+   "ms": 244
   },
   {
    "question": "Who invented the B-tree?",
@@ -783,7 +782,7 @@
    "abstained": false,
    "removed": [],
    "notice": "This is a loose match. It may not answer your question directly.",
-   "ms": 283,
+   "ms": 231,
    "faithful": [
     true
    ],
@@ -796,7 +795,7 @@
    "abstained": false,
    "removed": [],
    "notice": "This is a loose match. It may not answer your question directly.",
-   "ms": 338,
+   "ms": 274,
    "faithful": [
     true
    ],
@@ -809,7 +808,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 330,
+   "ms": 264,
    "faithful": [
     true
    ],
@@ -822,7 +821,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 300,
+   "ms": 250,
    "faithful": [
     true
    ],
@@ -835,7 +834,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 277
+   "ms": 225
   },
   {
    "question": "What is the boiling point of ethanol?",
@@ -844,7 +843,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 285
+   "ms": 224
   },
   {
    "question": "Who won the 1998 World Cup?",
@@ -853,7 +852,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 270
+   "ms": 214
   },
   {
    "question": "How does batch normalisation work?",
@@ -862,7 +861,7 @@
    "abstained": false,
    "removed": [],
    "notice": "This is a loose match. It may not answer your question directly.",
-   "ms": 285,
+   "ms": 236,
    "faithful": [
     true,
     true,
@@ -877,7 +876,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 291
+   "ms": 229
   },
   {
    "question": "How do I create a hash index in MySQL?",
@@ -886,7 +885,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 367,
+   "ms": 295,
    "faithful": [
     true
    ],
@@ -899,7 +898,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 285
+   "ms": 231
   },
   {
    "question": "What is the chemical formula of chlorophyll?",
@@ -908,7 +907,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 285
+   "ms": 239
   },
   {
    "question": "How do I cook risotto?",
@@ -917,7 +916,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 274
+   "ms": 221
   },
   {
    "question": "What causes sleep apnoea?",
@@ -926,7 +925,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 242
+   "ms": 198
   },
   {
    "question": "What is the capital of Mongolia?",
@@ -935,7 +934,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 272
+   "ms": 222
   }
  ]
 }

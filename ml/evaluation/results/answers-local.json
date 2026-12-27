@@ -6,12 +6,12 @@
  "correct (all answerable)": 0.82,
  "correct (when answered)": 0.8913,
  "cites the right source": 1.0,
- "faithful sentences (independent judge)": 0.973,
- "sentences judged": 74,
+ "faithful sentences (independent judge)": 0.9733,
+ "sentences judged": 75,
  "declined unanswerable": 0.625,
  "sentences removed by the checker": 64,
- "p50 ms": 3718,
- "p95 ms": 15449,
+ "p50 ms": 2887,
+ "p95 ms": 8761,
  "details": [
   {
    "question": "What does backpropagation compute?",
@@ -20,7 +20,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 9533,
+   "ms": 8555,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -37,10 +37,10 @@
    "removed": [
     "When using the sigmoid activation function, gradients become very small as they propagate backward through the network, especially in the early layers where there are many inputs.",
     "The rectified linear unit (ReLU) helps alleviate this issue by having a constant derivative of 1 for all positive inputs, which allows gradients to flow more freely throughout the network.",
-    "Additionally, residual connections provide an alternative pathway for gradients, helping to mitigate the vanishing gradient problem."
+    "Additionally, residual connections provide an alternative pathway for gradients to bypass certain blocks, helping to mitigate the vanishing gradient problem."
    ],
    "notice": null,
-   "ms": 9404,
+   "ms": 16853,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -58,7 +58,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 1856,
+   "ms": 1782,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -73,11 +73,11 @@
    "abstained": false,
    "removed": [
     "This means that each layer reduces the dimensionality of the problem space by projecting the data onto a lower-dimensional subspace defined by the weights learned during training.",
-    "As a result, the network cannot learn complex patterns or relationships within the data because these transformations become redundant and fail to capture any form of non-linearity present in the original dataset.",
-    "Essentially, without non-linearity, the network becomes equivalent to a series of linear models stacked together, which limits its ability to solve problems involving nonlinear features or interactions."
+    "As a result, the network cannot learn complex patterns or features from the data; instead, it can only approximate linear relationships between the input and output variables.",
+    "The lack of non-linearity limits the ability of the network to capture intricate structures within the data, making it less effective at solving problems requiring nonlinear decision boundaries."
    ],
    "notice": null,
-   "ms": 10157,
+   "ms": 9559,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -88,14 +88,12 @@
   {
    "question": "How should weights be initialised for ReLU?",
    "answerable": true,
-   "answer": "Weights should be initialised according to He's initialisation method, which scales the random starting weights by the number of incoming connections. [1]",
+   "answer": "Weights should be initialised by scaling the random starting values by the number of incoming connections, as per He initialisation, which was designed specifically for ReLU layers. [1]",
    "abstained": false,
-   "removed": [
-    "This approach was specifically designed for ReLU layers to mitigate issues related to weight scaling."
-   ],
+   "removed": [],
    "notice": null,
-   "ms": 3839,
-   "correct": false,
+   "ms": 4178,
+   "correct": true,
    "cites_right_source": true,
    "faithful": [
     true
@@ -112,7 +110,7 @@
     "This indicates that the model has learned the noise in the training data rather than capturing the underlying patterns."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 4290,
+   "ms": 10839,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -148,7 +146,7 @@
     "No, dropout is used during training but not during prediction."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 1778,
+   "ms": 1764,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -166,7 +164,7 @@
     "This helps prevent overfitting by halting further training if the model starts to perform worse on unseen data."
    ],
    "notice": null,
-   "ms": 3718,
+   "ms": 3672,
    "correct": false,
    "cites_right_source": true,
    "faithful": [
@@ -181,10 +179,10 @@
    "abstained": false,
    "removed": [
     "In contrast, L2 regularisation adds the sum of squared weights, pushing all weights towards smaller values but keeping most non-zero.",
-    "Both penalties are used as hyperparameters to control model complexity."
+    "Both penalties are used as regularization techniques to prevent overfitting by penalizing large weights."
    ],
    "notice": null,
-   "ms": 5929,
+   "ms": 6339,
    "correct": false,
    "cites_right_source": true,
    "faithful": [
@@ -202,7 +200,7 @@
     "This results in oscillations around the minimum or even divergence from the optimal solution."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 3921,
+   "ms": 3935,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -220,7 +218,7 @@
     "Diederik Kingma and Jimmy Ba published the Adam optimiser in 2014."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 2162,
+   "ms": 2339,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -237,7 +235,7 @@
     "Momentum accumulates a moving average of past gradients, which helps speed up progress along consistent directions and reduces oscillations in the optimization process."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 2732,
+   "ms": 2887,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -255,7 +253,7 @@
     "This gradual increase helps prevent the model from overshooting the optimal solution early on, ensuring more stable convergence throughout the training phase."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 5275,
+   "ms": 5431,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -270,7 +268,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 2524,
+   "ms": 2569,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -288,7 +286,7 @@
     "This normalization ensures that each head attends equally to all inputs, which helps in balancing the contributions of different parts of the input during multi-head attention."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 5353,
+   "ms": 5476,
    "correct": false,
    "cites_right_source": true,
    "faithful": [
@@ -303,7 +301,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 228
+   "ms": 222
   },
   {
    "question": "What is the difference between BERT and GPT?",
@@ -312,7 +310,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 4068,
+   "ms": 4191,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -331,7 +329,7 @@
     "This allows the model to understand the context of each word based on its position in the sequence, even when dealing with very long sequences."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 4205,
+   "ms": 4572,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -346,11 +344,11 @@
    "abstained": false,
    "removed": [
     "Accuracy can be misleading because it does not account for class imbalance.",
-    "In fraud detection, even if a model never predicts fraud, as long as there is one fraudulent transaction out of a thousand, its accuracy will still be very high due to this bias.",
-    "This means that while the model might correctly identify some fraudulent transactions, it may also incorrectly label many legitimate ones as fraudulent, leading to an inflated accuracy figure despite poor performance on important tasks such as detecting real fraud."
+    "In fraud detection, where there might be very few fraudulent transactions compared to legitimate ones, a model that never predicts fraud would still achieve high accuracy but fail to identify many real frauds.",
+    "This highlights the importance of considering other metrics such as precision and recall, which measure the proportion of true positives among all predicted positives and true positives respectively."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 7409,
+   "ms": 6808,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -364,12 +362,12 @@
    "answer": "Precision: Precision is the share of positive predictions that are truly positive. [1] The F1 score is the harmonic mean of precision and recall. [1]\nRecall: Recall is the share of actual positives that the model finds. [1]",
    "abstained": false,
    "removed": [
-    "Precision is the proportion of relevant items among the retrieved items, while recall is the proportion of relevant items among all relevant items.",
-    "Precision measures how many of the retrieved items are actually relevant, whereas recall measures how many of the total relevant items were retrieved.",
-    "A high precision indicates fewer irrelevant items are being included in the results, while a high recall indicates more relevant items are being identified."
+    "Precision is the proportion of relevant items among the retrieved items, while recall is the proportion of relevant items among all available items.",
+    "A high precision indicates fewer false positives, whereas a high recall indicates more relevant items being identified.",
+    "Precision and recall are often used together to evaluate the performance of a classifier."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 15449,
+   "ms": 5667,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -388,7 +386,7 @@
     "The area under the ROC curve represents the probability that a randomly chosen positive instance will be ranked higher than a randomly chosen negative instance by the classifier."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 2818,
+   "ms": 2847,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -402,10 +400,11 @@
    "answer": "Data leakage occurs when a model uses information from the test set during its training phase. [1]",
    "abstained": false,
    "removed": [
-    "For instance, if a scikit-learn scaler is fit on the entire dataset before being used to transform the training and testing sets separately, this could lead to biased results because the final scale learned by the scaler might have been influenced by unseen data points in the test set."
+    "For instance, if a scikit-learn scaler is fit on the entire dataset before being used to transform the training and testing sets separately, this could lead to biased results because the final scale learned by the scaler might have been influenced by unseen data points in the test set.",
+    "This can result in poor performance metrics such as accuracy or mean squared error on the test set."
    ],
    "notice": null,
-   "ms": 6106,
+   "ms": 7425,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -420,7 +419,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 3121,
+   "ms": 3104,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -439,7 +438,7 @@
     "This type of index is specifically designed for full-text searches and provides efficient retrieval of text-based data."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 4262,
+   "ms": 4222,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -459,7 +458,7 @@
     "The default PostgreSQL index is the B-tree index."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 1710,
+   "ms": 1708,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -476,12 +475,11 @@
    "answer": "Every index speeds up some reads and slows down writes, because it must be updated on each insert. [1]",
    "abstained": false,
    "removed": [
-    "Indexes make inserts slower because an index requires updates whenever new data is added to the table.",
-    "These updates need to be reflected in all the index entries, which increases the time needed to insert new records.",
-    "Additionally, maintaining the integrity of the index during insertions involves updating pointers within the index itself, further slowing down the process."
+    "Indexes make inserts slower because an index requires updates whenever new data is added.",
+    "These updates include maintaining the index entries for all affected rows, which can significantly slow down write operations compared to read-only queries."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 5726,
+   "ms": 3838,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -496,7 +494,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 230
+   "ms": 234
   },
   {
    "question": "How many items fit in working memory?",
@@ -505,7 +503,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 1771,
+   "ms": 1944,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -522,7 +520,7 @@
     "Hermann Ebbinghaus discovered the forgetting curve through his experiments testing himself on nonsense syllables in 1885."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 2394,
+   "ms": 2647,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -538,7 +536,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 228
+   "ms": 233
   },
   {
    "question": "What study method beats cramming?",
@@ -547,7 +545,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 7598,
+   "ms": 6359,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -565,10 +563,10 @@
    "answer": "A night of sleep consists of four to six cycles of roughly ninety minutes each. [1] Adults need between seven and nine hours a night. [2]",
    "abstained": false,
    "removed": [
-    "One sleep cycle typically lasts around 90 minutes."
+    "One sleep cycle typically lasts about 90 minutes."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 4539,
+   "ms": 1599,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -580,14 +578,11 @@
   {
    "question": "Which stage of sleep helps store facts?",
    "answerable": true,
-   "answer": "Deep sleep supports the consolidation of facts and events, as the hippocampus replays recent experience to the cortex. [1]",
+   "answer": "Deep sleep helps store facts. [1]",
    "abstained": false,
-   "removed": [
-    "During deep sleep, specifically during the first half of this stage, the hippocampus replays recent experiences to the cortex, aiding in the consolidation of factual information.",
-    "This process is crucial for memory formation and retention."
-   ],
-   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 13251,
+   "removed": [],
+   "notice": null,
+   "ms": 1283,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -602,7 +597,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 1997,
+   "ms": 1988,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -617,18 +612,18 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 207
+   "ms": 210
   },
   {
    "question": "Why does coffee make me feel awake?",
    "answerable": true,
-   "answer": "This effect lasts for about five hours after consumption, meaning that even if you've had your morning cup, the caffeine from earlier in the day can still contribute to alertness into the evening. [1]",
+   "answer": "This effect lasts for approximately five hours after consumption, meaning that even if you drink coffee later in the evening, some of the caffeine from earlier in the day may still be present and contributing to alertness. [1]",
    "abstained": false,
    "removed": [
     "Coffee makes you feel awake because caffeine blocks adenosine receptors, which counteracts the feeling of tiredness caused by adenosine buildup throughout the day."
    ],
    "notice": null,
-   "ms": 5810,
+   "ms": 6065,
    "correct": false,
    "cites_right_source": true,
    "faithful": [
@@ -645,7 +640,7 @@
     "Caffeine stays in the body for approximately 5 hours after consumption."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 1983,
+   "ms": 1727,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -660,10 +655,11 @@
    "abstained": false,
    "removed": [
     "This occurs when the water passes through the grounds too quickly, leaving behind some of the acidic compounds dissolved by the heat.",
-    "To improve the flavor, you can increase the extraction time or use a finer grind."
+    "To improve the flavor, you can increase the extraction time or use a finer grind.",
+    "Additionally, ensuring your water temperature is within the recommended range of 90 to 96 degrees Celsius will help maintain the optimal conditions for brewing espresso."
    ],
    "notice": null,
-   "ms": 5036,
+   "ms": 7261,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -678,7 +674,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 3962,
+   "ms": 1814,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -695,7 +691,7 @@
     "Gus Grissom, Ed White, and Roger Chaffee died in the Apollo 1 launch pad fire on 27 January 1967."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 33489,
+   "ms": 3388,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -706,14 +702,15 @@
   {
    "question": "How did the Apollo 13 crew survive?",
    "answerable": true,
-   "answer": "The Apollo 13 crew survived by using the lunar module Aquarius as a lifeboat. [1]",
+   "answer": "The Apollo 13 crew survived by utilizing the Lunar Module Aquarius as their lifeboat. [1] When the oxygen tank explosion occurred, they were able to use this makeshift spacecraft to return safely to Earth. [1]",
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 4823,
+   "ms": 4069,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
+    true,
     true
    ],
    "unfaithful": []
@@ -725,7 +722,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 2206,
+   "ms": 2257,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -740,7 +737,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 2917,
+   "ms": 2818,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -757,7 +754,7 @@
     "Leaves appear green because chlorophyll, which is responsible for absorbing most of the visible light spectrum, including red and blue wavelengths, reflects green light back to our eyes."
    ],
    "notice": null,
-   "ms": 4099,
+   "ms": 4308,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -768,12 +765,15 @@
   {
    "question": "Where does the oxygen we breathe come from in photosynthesis?",
    "answerable": true,
-   "answer": "In photosynthesis, oxygen comes from the splitting of water molecules by the absorbed light energy. [1][2]",
+   "answer": "This process occurs within the thylakoid membranes of chloroplasts during the light-dependent reactions. [2]",
    "abstained": false,
-   "removed": [],
+   "removed": [
+    "In photosynthesis, oxygen comes from the splitting of water molecules by sunlight, as described in source 2.",
+    "Specifically, the absorbed energy from sunlight splits water molecules into hydrogen and oxygen, with the oxygen being released into the atmosphere."
+   ],
    "notice": null,
-   "ms": 2197,
-   "correct": true,
+   "ms": 5931,
+   "correct": false,
    "cites_right_source": true,
    "faithful": [
     true
@@ -786,10 +786,11 @@
    "answer": "CAM plants such as cacti open their stomata at night to save water. [1]",
    "abstained": false,
    "removed": [
-    "CAM plants, including cacti, conserve water by opening their stomata at night when temperatures are cooler and humidity is higher, allowing for more efficient CO2 absorption without excessive transpiration during the day."
+    "CAM plants, including cacti, conserve water by opening their stomata at night when temperatures are cooler and humidity is higher, allowing for more efficient gas exchange without excessive transpiration.",
+    "This adaptation helps reduce water loss during periods of drought."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 3914,
+   "ms": 4262,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -804,7 +805,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 1290,
+   "ms": 1316,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -815,13 +816,11 @@
   {
    "question": "Why did we choose pgvector over a dedicated vector store?",
    "answerable": true,
-   "answer": "We will use PostgreSQL with the pgvector extension instead of a separate vector database, because the operations team already runs PostgreSQL. [1]",
+   "answer": "We chose pgvector over a dedicated vector store because the operations team already runs PostgreSQL. [1]",
    "abstained": false,
-   "removed": [
-    "We chose pgvector over a dedicated vector store because the operations team already runs PostgreSQL, making it convenient for us to integrate vectorization within our existing infrastructure without needing additional setup or maintenance costs associated with setting up a separate vector database service."
-   ],
-   "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 4000,
+   "removed": [],
+   "notice": null,
+   "ms": 2277,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -836,7 +835,7 @@
    "abstained": false,
    "removed": [],
    "notice": null,
-   "ms": 2203,
+   "ms": 2394,
    "correct": true,
    "cites_right_source": true,
    "faithful": [
@@ -862,7 +861,7 @@
     "The B-tree was invented by Edgar F. Codd, an American computer scientist who developed the concept while working at IBM in 1960s."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 3200,
+   "ms": 3299,
    "faithful": [
     true
    ],
@@ -878,7 +877,7 @@
     "This figure includes costs for spacecraft development, astronaut training, launch vehicles, and operations throughout the program from 1961 to 1972."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 4767,
+   "ms": 5033,
    "faithful": [
     true
    ],
@@ -893,7 +892,7 @@
     "There is no information provided about the budget of Project Lighthouse in the given sources."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 2186,
+   "ms": 2108,
    "faithful": [
     true
    ],
@@ -909,7 +908,7 @@
     "The sources discuss different aspects of coffee but do not provide comparative statistics by country."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 3230,
+   "ms": 3323,
    "faithful": [
     true
    ],
@@ -922,7 +921,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 3161
+   "ms": 223
   },
   {
    "question": "What is the boiling point of ethanol?",
@@ -931,7 +930,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 5694
+   "ms": 232
   },
   {
    "question": "Who won the 1998 World Cup?",
@@ -940,7 +939,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 968
+   "ms": 224
   },
   {
    "question": "How does batch normalisation work?",
@@ -951,10 +950,10 @@
     "Batch Normalization normalizes the activations of each layer by subtracting the mean and dividing by the standard deviation within the same mini-batch.",
     "This helps stabilize training and improve convergence speed.",
     "It works by scaling and shifting the activations to have approximately unit variance and mean 0 across all layers.",
-    "This normalization step can help reduce internal covariate shift and accelerate learning during training."
+    "This normalization step can help reduce internal covariate shift and make models more robust to initialization variations."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 162781,
+   "ms": 6639,
    "faithful": [
     true,
     true,
@@ -969,7 +968,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 4899
+   "ms": 236
   },
   {
    "question": "How do I create a hash index in MySQL?",
@@ -983,7 +982,7 @@
     "However, note that hash indexes are limited to single-column indices and cannot handle composite key operations efficiently."
    ],
    "notice": "The written answer was not supported by your sources, so they are quoted instead.",
-   "ms": 158999,
+   "ms": 8761,
    "faithful": [
     true
    ],
@@ -996,7 +995,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 240
+   "ms": 256
   },
   {
    "question": "What is the chemical formula of chlorophyll?",
@@ -1005,7 +1004,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 240
+   "ms": 245
   },
   {
    "question": "How do I cook risotto?",
@@ -1014,7 +1013,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 236
+   "ms": 247
   },
   {
    "question": "What causes sleep apnoea?",
@@ -1023,7 +1022,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 205
+   "ms": 208
   },
   {
    "question": "What is the capital of Mongolia?",
@@ -1032,7 +1031,7 @@
    "abstained": true,
    "removed": [],
    "notice": null,
-   "ms": 225
+   "ms": 237
   }
  ]
 }
