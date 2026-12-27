@@ -159,7 +159,7 @@ week?", "What do I struggle with?") are computed from the database. All others f
    Unsupported sentences are removed; the check results are returned to the client.
 
 A supported sentence is not necessarily a relevant one. When the best source is only loosely
-related, the answer says so. [EVALUATION.md](EVALUATION.md) reports how often this goes wrong.
+related, or a key word of the question appears in none of them, the answer says so. [EVALUATION.md](EVALUATION.md) reports how often this goes wrong.
 
 Answers appear only after step 4. The stream carries progress events, not unverified tokens.
 
@@ -218,7 +218,7 @@ interactive view at `/api/docs`. Errors use `{"detail": "..."}`.
 | Refresh token theft | httpOnly, SameSite=Strict cookie; stored hashed; rotated on use; reuse revokes the family |
 | Brute force | Rate limits on authentication, by address and account |
 | Malicious uploads | Extension allow-list, magic-byte checks, size, page and decompression limits |
-| Prompt injection in documents | Passages are screened at ingestion; flagged ones are withheld from memory extraction and the LLM; sources are fenced as data; output is checked against sources and rendered without raw HTML or remote images |
+| Prompt injection in documents | Passages are screened at ingestion; flagged ones are withheld from memory extraction and the LLM; document titles are screened before they reach a prompt; sources are fenced as data; output is checked against sources and rendered without raw HTML or remote images |
 | Data retention | Deleting a document, memory or account cascades to all derived data |
 
 ## Key decisions

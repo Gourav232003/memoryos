@@ -33,6 +33,10 @@ python run.py answers --provider extractive
 ```
 
 ```bash
+python run.py listing
+```
+
+```bash
 python run.py contradictions
 ```
 
@@ -50,7 +54,8 @@ Latencies were measured on a four-core cloud machine without a GPU.
 | Dataset | Contents | Used for |
 |---|---|---|
 | Own corpus | 12 short documents (40 passages) on study topics, a project and general knowledge, written for this repository | Retrieval, answers |
-| Own questions | 50 answerable questions, each marked with the passage that answers it and words a correct answer must contain; 16 questions the corpus cannot answer, most of them on topics it does cover | Retrieval, answers |
+| Own questions | 50 answerable questions, each marked with the passage that answers it and words a correct answer must contain; 28 questions the corpus cannot answer, most of them on topics it does cover, 12 of them held out | Retrieval, answers |
+| Topics | 21 topics, each with the documents a reader would file under it, 12 of them held out. Six have none | Document listing |
 | Contradiction pairs | 32 development and 24 held-out pairs of statements. Half contradict; the rest are near misses such as "light roasts" and "dark roasts" | Contradictions |
 | [SciFact](https://huggingface.co/datasets/BeIR/scifact) | 5,183 scientific abstracts and 300 claims, from the BEIR benchmark | Retrieval on data we did not write |
 
@@ -92,18 +97,33 @@ uses to check itself.
 | Correct, of all answerable | 88% | 82% |
 | Correct, of those answered | 96% | 89% |
 | Cites the right source | 100% | 100% |
-| Sentences faithful to the source | 100% (81 judged) | 97% (75 judged) |
-| Unanswerable questions declined | 62.5% | 62.5% |
-| p50 latency | 0.25 s | 2.9 s |
-| p95 latency | 0.46 s | 8.8 s |
+| Sentences faithful to the source | 100% (90 judged) | 97% (75 judged) |
+| Unanswerable questions declined, first 16 | 62.5% | 62.5% |
+| Unanswerable questions declined, held-out 12 | 67% | not run |
+| Held-out 12, declined or given with a warning | 92% | not run |
+| p50 latency | 0.29 s | 2.9 s |
+| p95 latency | 0.50 s | 8.8 s |
+
+The local model's column predates the warning about missing words and the held-out questions.
 
 The checker removed 64 sentences that the local model wrote and the sources did not support.
 
 ### Known weakness: questions the library cannot answer
 
-Six of the 16 unanswerable questions got an answer. Each answer is a true sentence from the library, but it
-does not answer the question. Asked for the budget of a project, for example, the assistant quotes the
-project's aim. Three of the six carried the notice "This is a loose match."
+Six of the first 16 unanswerable questions got an answer, and four of the 12 held-out ones. Each answer is
+a true sentence from the library, but it does not answer the question. Asked for the budget of a project,
+for example, the assistant quotes the project's aim.
+
+The assistant therefore says when an answer looks doubtful. It names any key word of the question that no
+source contains ("Your sources do not mention “budget”"), or says that the match is loose. Nine of
+those ten answers carried a warning. The rule was written after seeing the first 16 questions, so the
+held-out figure is the one to trust. The cost is that 17% of the good answers carry a warning too, usually
+because the source uses another word.
+
+Four pretrained models that judge whether a passage answers a question were also tried on the first 66
+questions: two trained on SQuAD 2 and two on QNLI. The best separated answerable from unanswerable
+questions with an AUC of 0.92, against 0.91 for the reranker already in use, for at least 300 MB more
+memory. They were not adopted.
 
 The declining threshold is a trade-off:
 
@@ -116,6 +136,22 @@ The declining threshold is a trade-off:
 
 The lower setting suits a personal library, where a near answer with its source is often useful. Raise
 `ABSTAIN_BELOW` in `backend/app/assistant/engine.py` where a wrong answer costs more than none.
+
+## Finding documents on a topic
+
+"Find all documents related to deep learning" should find notes on neural networks that never use those
+words. Figures are over all documents returned for all topics:
+
+| | Precision | Recall |
+|---|---|---|
+| Development, reranker alone | 1.00 | 0.06 |
+| Development, reranker or similarity | 1.00 | 0.69 |
+| Held out, reranker alone | 1.00 | 0.27 |
+| **Held out, reranker or similarity** | **0.82** | **0.82** |
+
+The reranker scores whether a passage answers a question, and hardly any passage "answers" a bare topic. A
+document now also counts when one of its passages has a cosine similarity of 0.28 or more to the topic, a
+threshold chosen on the development topics. All six topics with no documents correctly returned nothing.
 
 ## Contradictions
 

@@ -68,8 +68,9 @@ Measured with the product's own code, on a four-core machine without a GPU:
 |---|---|
 | Retrieval, 50 questions on 12 documents | P@1 0.96, R@3 1.00, MRR 0.98 |
 | Retrieval on the public SciFact benchmark (5,183 abstracts) | nDCG@10 0.709 hybrid, against 0.669 for BM25 and 0.648 for vectors alone |
-| Answers with the default writer | 88% correct, every sentence faithful to its source, half ready within 0.25 s |
-| Questions the library cannot answer | 62.5% declined. The rest got a true but unhelpful quotation. |
+| Answers with the default writer | 88% correct, every sentence faithful to its source, half ready within 0.3 s |
+| Questions the library cannot answer, held out | 67% declined, 92% declined or given with a warning. The rest got a true but unhelpful quotation. |
+| Finding every document on a topic, held out | Precision 0.82, recall 0.82 |
 | Contradictions, held-out pairs | Precision 1.00, recall 0.75 |
 
 The first corpus is small and was written for this project, so treat those figures as a check that the
@@ -177,6 +178,7 @@ scripts/     End-to-end check for a running deployment
 * English only. The models, the concept rules and the keyword index all assume it.
 * Scanned PDFs are rejected with an explanation, because there is no OCR.
 * The default writer quotes your sources, so it can return a true but only loosely relevant sentence.
-  It marks answers it is unsure of. The evaluation reports how often this happens.
+  It warns when a key word of your question is missing from the sources, or the match is weak. The
+  evaluation reports how often this happens.
 * Contradictions are found between statements on the same subject. A conflict spread over several
   sentences is missed.
