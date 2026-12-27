@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import secrets
 
+from app.ingestion.safety import looks_like_injection
 from app.retrieval.engine import Hit
 
 INSUFFICIENT = "INSUFFICIENT"
@@ -26,7 +27,9 @@ def build(question: str, sources: list[Hit], earlier: list[str]) -> str:
     nonce = secrets.token_hex(6)
     parts = [f"<sources-{nonce}>"]
     for i, s in enumerate(sources, start=1):
-        where = " > ".join(p for p in (s.title, s.heading) if p)
+        # Titles come from uploaded files too, and are not covered by the screening of passages.
+        where = ": ".join(p for p in (s.title, s.heading) if p and not looks_like_injection(p))
+        where = re.sub(r"[<>\s]+", " ", where).strip() or "untitled"
         body = re.sub(r"</?sources?-?[^>]*>", "", s.text)
         parts.append(f"[{i}] ({where})\n{body}")
     parts.append(f"</sources-{nonce}>")
